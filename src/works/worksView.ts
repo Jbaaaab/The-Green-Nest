@@ -3,7 +3,7 @@ import endIcon from '../assets/icons/works-end.svg';
 import { config } from '../config';
 import { onLang, tr } from '../i18n';
 import { nav } from '../nav';
-import { onPage } from '../router';
+import { go, onPage } from '../router';
 import { tint } from '../ui/tint';
 import { readUnit } from '../ui/unit';
 import { Glow } from './glow';
@@ -262,13 +262,23 @@ export class WorksView {
     } else {
       mainBox.parentElement!.classList.add('is-placeholder');
     }
-    // Lien externe : toute la grande vidéo est cliquable (nouvel onglet).
-    if (project.link) {
+    // Toute la grande vidéo est cliquable : la page case du projet (sans recharger), sinon son lien externe (nouvel onglet).
+    if (project.page || project.link) {
       const a = document.createElement('a');
       a.className = 'project__link';
-      a.href = project.link;
-      a.target = '_blank';
-      a.rel = 'noopener';
+      const casePage = project.page;
+      if (casePage) {
+        a.href = `/projects/${casePage}`;
+        a.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          go('case', casePage);
+        });
+      } else {
+        a.href = project.link!;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
       mainBox.parentElement!.appendChild(a);
       this.links.push({ a, project });
     }
@@ -305,7 +315,7 @@ export class WorksView {
       if (project) item.setAttribute('aria-label', `${i + 1} — ${local(project).title}`);
     });
     const newTab = tr({ en: '(new tab)', fr: '(nouvel onglet)' });
-    for (const { a, project } of this.links) a.setAttribute('aria-label', `${local(project).title} ${newTab}`);
+    for (const { a, project } of this.links) a.setAttribute('aria-label', project.page ? local(project).title : `${local(project).title} ${newTab}`);
   }
 
   // Section réduite à son texte (pages en bande : le reste de la page est géré par stripView.ts).
@@ -497,7 +507,7 @@ export class WorksView {
         const visible = top < H + 80 && top + win.h > -80;
         win.el.style.visibility = visible ? 'visible' : 'hidden';
         if (!visible) continue;
-        const fx = reduced ? { rotX: 0, z: 0 } : drum(win.cy + y - H / 2, H, velocity);
+        const fx = reduced ? { rotX: 0, z: 0 } : drum(win.cy + y - H / 2, H, velocity, win.h);
         if (y === 0 && fx.rotX === 0) {
           win.el.style.transform = '';
           continue;

@@ -55,6 +55,7 @@ export const STRINGS: Record<string, Localized> = {
     en: 'Designer With A Monstera is an art director and designer based in Paris, working 360° across music, fashion, and advertising.',
     fr: 'Designer With A Monstera est directeur artistique et designer, basé à Paris. Il travaille à 360° dans la musique, la mode et la publicité. Son travail\u00a0: rendre les choses cool pour les gens et les marques.',
   },
+  'nav.projects': { en: 'Projects', fr: 'Projets' },
   'nav.about': { en: 'About', fr: 'À propos' },
   'nav.brands': { en: 'Brands', fr: 'Marques' },
   // Le bouton de langue affiche l'autre langue.

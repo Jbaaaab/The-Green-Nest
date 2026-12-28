@@ -39,6 +39,26 @@ const openAbout = () => {
 if (page === 'about') openAbout();
 onPage((p) => p === 'about' && openAbout());
 
+// Page Projects (/projects) : l'arbre et ses fruits, construite à sa première ouverture.
+let projects: Promise<unknown> | null = null;
+const openProjects = () => {
+  projects ??= import('./projects/projectsView')
+    .then(({ ProjectsView }) => new ProjectsView(document.querySelector('.page')!))
+    .catch((err) => console.error('Projects indisponible :', err));
+};
+if (page === 'projects') openProjects();
+onPage((p) => p === 'projects' && openProjects());
+
+// Pages case (/projects/formula-one, /projects/longtemps) : construites à leur première ouverture.
+let cases: Promise<unknown> | null = null;
+const openCases = () => {
+  cases ??= import('./cases/caseView')
+    .then(({ CaseView }) => new CaseView(document.querySelector('.page')!))
+    .catch((err) => console.error('Case indisponible :', err));
+};
+if (page === 'case') openCases();
+onPage((p) => p === 'case' && openCases());
+
 // La bague derrière la bio, en négatif au-dessus du canvas : sur mobile seulement (choix du DA,
 // config.ring.behindText). Les jumeaux en négatif existent partout, mais ne s'affichent qu'avec la classe.
 const behind = config.ring.behindText;

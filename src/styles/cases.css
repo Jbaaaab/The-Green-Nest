@@ -1,0 +1,855 @@
+/* ---------- Pages case (src/cases/ : FORMULA ONE, LONGTEMPS, TAKE CARE) ---------- */
+
+/* Fond blanc : les textes en négatif et les dessins en multiply se mélangent avec lui. */
+.case {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Les pages n'existent qu'à /projects/<case> (classe posée par src/router.ts). */
+:root:not(.is-case) .case {
+  display: none;
+}
+
+.case__page {
+  position: absolute;
+  inset: 0;
+  background: #fff; /* le négatif des textes se mélange avec ce blanc (la perspective isole la page) */
+  perspective: var(--persp, 2000px); /* twist au scroll, comme l'accueil */
+  perspective-origin: 50% 50%;
+}
+
+.case__page[hidden] {
+  display: none;
+}
+
+/* Une pièce : posée et tordue en JS (translate3d + rotateX), son contenu dans .case__inner. */
+.case__piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.case__piece[hidden] {
+  display: none;
+}
+
+.case__inner {
+  position: absolute;
+  inset: 0;
+}
+
+.case__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Dessins et plans sur blanc : multiply (le blanc disparaît là où ils se chevauchent). */
+.is-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Apparition en entrant dans l'écran (fondu et petite montée ; « from-left » : arrive de la gauche). */
+.will-reveal > .case__inner {
+  opacity: 0;
+  transform: translateY(calc(26 * var(--u)));
+  transition:
+    opacity 0.8s ease var(--delay, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s);
+}
+
+.will-reveal.from-left > .case__inner {
+  transform: translateX(calc(-70 * var(--u)));
+}
+
+.will-reveal.is-in > .case__inner {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Textes ---------- */
+
+/* Récit : Epilogue Bold 14 px noir ; légendes : Epilogue Light 14 px rose (mesurés sur la maquette Longtemps). */
+.case__text {
+  font-size: calc(14 * var(--u));
+  font-weight: var(--weight-bold, 700);
+  line-height: normal;
+  text-align: center;
+  white-space: pre;
+  color: #000;
+  pointer-events: none;
+}
+
+.case__text > .case__inner,
+.case__links > .case__inner,
+.case__ptext > .case__inner {
+  position: relative;
+  inset: auto;
+}
+
+.case__text--caption {
+  font-weight: 300;
+  color: var(--color-pink, #ff039f);
+}
+
+/* Bloc au fer à gauche (annotations de Take Care) ; centré sur mobile, comme le récit. */
+.case__text--left {
+  text-align: left;
+}
+
+.case__line {
+  display: block;
+}
+
+/* Texte du projet sur le grand cadre : en négatif, comme sur l'accueil (blanc en différence + jumeaux). */
+.case__ptext {
+  z-index: 3;
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: var(--ptext-size);
+  line-height: normal;
+  text-align: center;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.case__ptext .project__lines span {
+  display: block;
+}
+
+/* ---------- Fenêtres (vidéos sur fond noir), halo de glow.ts ---------- */
+
+.case__win > .case__inner {
+  isolation: isolate;
+}
+
+.case__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.case__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vidéo d'un autre format (le case vertical de Take Care dans le grand cadre) : entière au milieu, sur la même vidéo
+   réduite, floutée et agrandie (casePage.ts, Backdrop). */
+.case__media--fit video {
+  position: relative;
+  object-fit: contain;
+}
+
+.case__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(calc(28 * var(--u))) saturate(1.15);
+  transform: scale(1.12);
+  opacity: 0.9;
+}
+
+.case__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Bouton vert sous le grand cadre : celui de l'accueil, posé dans la page (il défile avec elle). */
+.case__btn .project-btn.case-btn {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  visibility: inherit; /* caché avec sa pièce quand elle quitte l'écran */
+}
+
+/* ---------- Fin de page : liens ---------- */
+
+.case__links {
+  font-size: calc(14 * var(--u));
+  font-weight: var(--weight-bold, 700);
+  line-height: normal;
+}
+
+.case__links > .case__inner {
+  display: flex;
+  justify-content: center;
+  gap: calc(35 * var(--u));
+}
+
+.case__endlink {
+  color: #000;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.case__endlink:hover,
+.case__endlink:focus-visible {
+  color: var(--color-pink, #ff039f);
+}
+
+/* ---------- Agrandissement (Longtemps : les 14 images de fin) ---------- */
+
+.case-lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(calc(14 * var(--u)));
+  -webkit-backdrop-filter: blur(calc(14 * var(--u)));
+  opacity: 0;
+  visibility: hidden;
+  outline: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.case-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+
+.case-lightbox__img {
+  max-width: calc(100vw - 120 * var(--u));
+  max-height: calc(100vh - 120 * var(--u));
+  object-fit: contain;
+  transform: scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.case-lightbox.is-open .case-lightbox__img {
+  transform: none;
+}
+
+/* ---------- LONGTEMPS ---------- */
+
+.lt__sprites {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lt__sprite {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+}
+
+/* Logo tracé : les poignées vertes apparaissent une à une au passage du trait. */
+.lt__trace .lt__sprite {
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.lt__trace .lt__sprite.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* Néon : éteint (à peine visible), puis il grésille et s'allume. */
+.lt__neon .case__img {
+  opacity: 0.06;
+}
+
+.lt__neon.is-lit .case__img {
+  opacity: 1;
+  filter: drop-shadow(0 0 calc(12 * var(--u)) rgb(255 3 159 / 0.45));
+  animation: lt-neon 1.5s linear;
+}
+
+@keyframes lt-neon {
+  0%,
+  5% {
+    opacity: 0.06;
+  }
+  6%,
+  10% {
+    opacity: 1;
+  }
+  11%,
+  16% {
+    opacity: 0.12;
+  }
+  17%,
+  20% {
+    opacity: 0.85;
+  }
+  21%,
+  30% {
+    opacity: 0.2;
+  }
+  31%,
+  36% {
+    opacity: 1;
+  }
+  37%,
+  40% {
+    opacity: 0.45;
+  }
+  41%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Plans : les caméras vertes clignotent une fois le plan tracé (chacune à son rythme). */
+.lt__plan .lt__sprite.is-cam {
+  opacity: 0;
+}
+
+.lt__plan.is-live .lt__sprite.is-cam {
+  animation: lt-blink var(--blink, 1.2s) linear infinite var(--blink-delay, 0s);
+}
+
+@keyframes lt-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+/* Les 14 images de fin : tout le carré est un bouton (agrandissement). */
+.lt__open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- FORMULA ONE (draft du DA, F1.png ; src/cases/formulaOne.ts) ---------- */
+
+/* Panneau sombre aux coins arrondis : un calque sous les pièces, qui monte avec la page (son haut suit un repère). */
+.f1__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + var(--f1-radius, 26px));
+  background: var(--f1-panel, #111);
+  border-radius: var(--f1-radius, 26px) var(--f1-radius, 26px) 0 0;
+  transform: translate3d(0, 100vh, 0);
+  pointer-events: none;
+}
+
+/* Au-dessus du panneau, le header et l'horloge passent en blanc (classes posées par la page). */
+:root.is-case .header,
+:root.is-case .clock {
+  transition: color 0.3s ease;
+}
+
+:root.is-case .brand__icon {
+  transition: filter 0.3s ease;
+}
+
+:root.case-dark-top .header {
+  color: #fff;
+}
+
+:root.case-dark-top .brand__icon {
+  filter: invert(1);
+}
+
+:root.case-dark-bottom .clock {
+  color: #fff;
+}
+
+/* Textes : Epilogue Bold, interligne 1 (le draft) ; noirs sur le blanc, blancs sur le panneau. */
+.f1__text,
+.f1__head,
+.f1__side,
+.f1__scroll {
+  margin: 0;
+  font-weight: var(--weight-bold, 700);
+  line-height: 1;
+  pointer-events: none;
+}
+
+:is(.f1__text, .f1__head, .f1__side, .f1__scroll) > .case__inner {
+  position: relative;
+  inset: auto;
+}
+
+.f1__text {
+  font-size: calc(14 * var(--u));
+  text-align: center;
+  text-wrap: balance;
+  color: #000;
+}
+
+.f1__line {
+  display: block;
+}
+
+.f1__text--left {
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.f1--light {
+  color: #fff;
+}
+
+/* Petits titres (au-dessus d'un visuel) et légendes (dessous, en fin) : 14 px comme tous les textes du draft
+   (capitales de 10 px) et du site. */
+.f1__label {
+  font-size: calc(14 * var(--u));
+  color: #fff;
+}
+
+.f1__cap {
+  font-size: calc(14 * var(--u));
+  font-weight: 300;
+  color: #fff;
+}
+
+.f1__cap--left {
+  text-align: left;
+}
+
+.f1__head {
+  font-size: calc(14 * var(--u));
+  text-align: center;
+  color: #fff;
+}
+
+.f1__head .f1__chip {
+  margin: 0 auto;
+}
+
+.f1__sub {
+  display: block;
+  margin-top: calc(4 * var(--u));
+}
+
+/* Étiquettes vertes et roses, dessinées comme le bouton « PROJET + » et le panneau de Longtemps : même hauteur, même
+   texte, à la même place (10 px des bords, 3 px du haut sur 18) ; sur le draft, hauteurs et marges variaient. */
+.f1__chip {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  height: var(--pbtn-h);
+  padding: calc(var(--pbtn-h) * 0.1667) calc(var(--pbtn-w) * 0.0676) 0;
+  background: var(--color-green, #41f373);
+  color: #000;
+  font-size: var(--pbtn-font);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.f1__chip--pink {
+  background: var(--color-pink, #ff039f); /* le rose du site (le draft : #fb4fbb) */
+}
+
+/* « SCROLL QUI TOURNE » : chaque lettre fait un tour, l'une après l'autre (on twos : 30 poses par seconde). */
+.f1__scroll {
+  font-size: calc(14 * var(--u));
+  text-align: center;
+  color: #000;
+  perspective: calc(160 * var(--u));
+}
+
+.f1__scroll span {
+  display: inline-block;
+  animation: f1-roll 2.6s steps(25, end) infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+@keyframes f1-roll {
+  0% {
+    transform: rotateX(0deg);
+  }
+  32%,
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+/* Les trois affiches : la suivante monte dans le cadre et recouvre la précédente ; légendes en fondu flou. */
+.f1__stack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #eee;
+}
+
+.f1__poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.f1__pcaps {
+  position: absolute;
+  left: 50%;
+  width: calc(480 * var(--u));
+  transform: translateX(-50%);
+}
+
+.f1__pcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  font-size: calc(14 * var(--u));
+  font-weight: var(--weight-bold, 700);
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+  color: #000;
+}
+
+/* Les trois logos : le survol allume leur halo. */
+.f1__logo > .case__inner {
+  isolation: isolate;
+}
+
+.f1__halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.f1__logo:hover .f1__halo {
+  opacity: 1;
+}
+
+/* Bandes de couleur (palette et système) : le nom au milieu, blanc (noir sur les bandes claires) ; elles se dessinent
+   de gauche à droite en entrant. */
+.f1__bar > .case__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  font-weight: var(--weight-bold, 700);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.f1__bar.is-dark > .case__inner {
+  color: #111;
+}
+
+.f1__bar.will-reveal > .case__inner {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s);
+}
+
+.f1__bar.will-reveal.is-in > .case__inner {
+  clip-path: inset(0);
+}
+
+/* Palette : nom (colonne 2), numéro (colonne 7), valeur calée sur la fin de la colonne 7. */
+.f1__swatch span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.f1__sw-name {
+  left: 12.737%;
+}
+
+.f1__sw-num {
+  left: 76.42%;
+}
+
+.f1__sw-hex {
+  right: 12.737%;
+}
+
+.f1__sw-hex span {
+  position: static;
+  transform: none;
+}
+
+.f1__sw-hex span + span {
+  margin-left: calc(20 * var(--u));
+}
+
+/* Légende dans la pièce, sous son visuel (classements) : sur mobile, elle reste avec lui dans sa colonne. */
+.f1__capbox {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% - var(--cap) * var(--u));
+}
+
+.f1__piececap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Paires de leaderboards. */
+.f1__pairimg {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: 100%;
+}
+
+/* Animations flottantes (bandeaux, radios) : leur fond noir se fond dans le panneau. */
+.f1__anim--float {
+  mix-blend-mode: lighten;
+}
+
+.f1__anim--float .case__media {
+  background: none;
+  /* Bords adoucis : les éléments qui entrent ou sortent du cadre de la vidéo y apparaissent en fondu. */
+  --edge: calc(14 * var(--u));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
+    linear-gradient(180deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
+    linear-gradient(180deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  mask-composite: intersect;
+}
+
+/* The whole show : la vidéo Vimeo ; le voile garde la molette pour la page jusqu'au clic. */
+.f1__show > .case__inner {
+  background: #000;
+}
+
+.f1__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.f1__play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.f1__play[hidden] {
+  display: none;
+}
+
+.f1__links .case__endlink {
+  color: #fff;
+}
+
+.f1__links .case__endlink:hover,
+.f1__links .case__endlink:focus-visible {
+  color: var(--color-green, #41f373);
+}
+
+/* ---------- TAKE CARE (maquette TAKE CARE.png ; src/cases/takeCare.ts) ---------- */
+
+/* Traits des annotations du feed : 1 px vert flash, points de 4 px ; ils se tracent du texte vers le visuel (le point
+   du texte s'ouvre au départ, celui du visuel à l'arrivée). */
+.tc__callouts svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tc__callouts line {
+  stroke: var(--color-green, #41f373);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.tc__callouts circle {
+  fill: var(--color-green, #41f373);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+.tc__callouts circle.is-on {
+  transform: none;
+}
+
+/* ---------- Mobile (hors maquette) ---------- */
+
+@media (max-width: 767px) {
+  .case__text {
+    font-size: calc(12 * var(--u));
+    white-space: normal;
+  }
+
+  .case__text--left {
+    text-align: center;
+  }
+
+  /* Un trou devient un retour à la ligne. */
+  .case__gap {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .case__links > .case__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(10 * var(--u));
+  }
+
+  /* FORMULA ONE : tous les textes à 12 px, comme le récit des cases ; palette resserrée. */
+  .f1__text,
+  .f1__label,
+  .f1__cap,
+  .f1__head,
+  .f1__piececap {
+    font-size: calc(12 * var(--u));
+  }
+
+  .f1__cap--left {
+    text-align: center;
+  }
+
+  .f1__scroll,
+  .f1__pcap {
+    font-size: calc(12 * var(--u));
+  }
+
+  .f1__pcaps {
+    width: 100%;
+  }
+
+  .f1__bar > .case__inner {
+    font-size: calc(12 * var(--u));
+  }
+
+  .f1__sw-name {
+    left: 4%;
+  }
+
+  .f1__sw-num {
+    left: 50%;
+  }
+
+  .f1__sw-hex {
+    right: 4%;
+  }
+
+  .f1__sw-hex span + span {
+    margin-left: calc(8 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .will-reveal > .case__inner,
+  .f1__bar.will-reveal > .case__inner,
+  .lt__trace .lt__sprite,
+  .tc__callouts circle {
+    transition: none;
+  }
+
+  .f1__scroll span {
+    animation: none;
+  }
+
+  .lt__neon.is-lit .case__img {
+    animation: none;
+  }
+
+  .lt__plan .lt__sprite.is-cam {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+/* ---------- Avant-première (config.cases.teaser) : tout flou sauf les textes, et un panneau ---------- */
+
+.case__veil {
+  display: none;
+}
+
+.is-teaser .case__veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(calc(var(--teaser-blur) * var(--u)));
+  backdrop-filter: blur(calc(var(--teaser-blur) * var(--u)));
+}
+
+/* Les textes (récit, légendes, texte du projet et ses jumeaux, bouton, liens) restent nets, au-dessus du voile. */
+.is-teaser :is(.case__text, .case__ptext, .case__btn, .case__links) {
+  z-index: 30;
+}
+
+/* Panneau au centre de l'écran, dessiné comme les autres rectangles verts (le bouton « PROJET + ») : même hauteur,
+   même texte, le texte à la même place (10 px du bord gauche, 3 px du haut sur 18) ; demande du DA. */
+.case__sign {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  box-sizing: border-box;
+  height: var(--pbtn-h);
+  margin: 0;
+  padding: calc(var(--pbtn-h) * 0.1667) calc(var(--pbtn-w) * 0.0676) 0;
+  transform: translate(-50%, calc(-50% + var(--sign-dy, 0px))); /* sous le titre au premier écran (longtemps.ts) */
+  background: var(--color-green, #41f373);
+  color: #000;
+  font-weight: var(--weight-bold, 700);
+  font-size: var(--pbtn-font);
+  line-height: normal;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.case__page:not(.is-teaser) .case__sign {
+  display: none;
+}

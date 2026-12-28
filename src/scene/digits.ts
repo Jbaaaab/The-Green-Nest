@@ -102,7 +102,8 @@ export class Digits3D implements Updatable {
     // Apparaît et s'efface avec la rangée 1-8 (opacité réglée par worksView.ts).
     const show = slot ? parseFloat(slot.parentElement!.style.opacity || '0') : 0;
     const page = document.documentElement.classList;
-    const hidden = page.contains('is-brands') || page.contains('is-about'); // popup « Brands » ouverte, page About
+    // Popup « Brands » ouverte, ou une autre page que l'accueil.
+    const hidden = page.contains('is-brands') || page.contains('is-about') || page.contains('is-projects') || page.contains('is-case');
     if (!slot || !this.digits.has(number) || show < 0.01 || hidden) {
       this.root.visible = false;
       for (const m of this.occluders) m.visible = false;

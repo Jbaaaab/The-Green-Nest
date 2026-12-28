@@ -1,5 +1,8 @@
 // Tous les réglages du site au même endroit.
 
+/** Un coin (page Projects : où est le chiffre d'un fruit, vers où s'ouvre son carré). */
+export type Corner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+
 export const config = {
   clock: {
     locale: 'fr-FR',
@@ -103,6 +106,23 @@ export const config = {
         { dir: [0.15, -0.1, 1], size: 0.08, softness: 0.1, color: [0.4, 0.0, 0.16], intensity: 2.4 }, // rose sombre, de face
         { dir: [0.95, -0.1, 0.15], size: 0.25, softness: 0.2, color: [0.35, 0.0, 0.14], intensity: 2.2 }, // rose profond
         { dir: [-0.95, 0.1, 0.15], size: 0.2, softness: 0.2, color: [0.053, 0.896, 0.171], intensity: 1.2 }, // vert flash
+      ],
+    },
+    // Reflets des fruits de la page Projects (retour du DA : « moins boule de Noël, réduis la réflexion ») : un studio
+    // doux, sans ligne d'horizon (l'arc clair en bas du fruit faisait la boule), contrastes faibles (sol rose sombre,
+    // pas noir), une grande source douce en haut à gauche, un petit point blanc, un liseré rose à droite, un poil de
+    // vert en bas à gauche. Lu par la laque satinée des fruits (projects.fruit.skin).
+    fruitSatin: {
+      exposure: 1.6,
+      floor: [0.16, 0.004, 0.07], // rose sombre
+      horizon: [0.5, 0.02, 0.24], // rose
+      sky: [0.42, 0.012, 0.2], // rose
+      horizonY: -0.3,
+      lights: [
+        { dir: [-0.45, 0.6, 0.66], size: 0.36, softness: 0.5, color: [1, 0.55, 0.82], intensity: 1.1 }, // grande source douce, haut gauche
+        { dir: [-0.34, 0.46, 0.82], size: 0.05, softness: 0.08, color: [1, 1, 1], intensity: 2.2 }, // petit point blanc
+        { dir: [0.85, 0.1, 0.5], size: 0.3, softness: 0.4, color: [1, 0.1, 0.5], intensity: 1.2 }, // liseré rose, droite
+        { dir: [-0.85, -0.45, 0.3], size: 0.3, softness: 0.4, color: [0.053, 0.896, 0.171], intensity: 0.3 }, // un poil de vert, bas gauche
       ],
     },
     // Chrome à fond, reflets #41F373 (le vert de la marque) : la bague.
@@ -277,6 +297,9 @@ export const config = {
       perSpeed: 0.00038, // radians de courbure par px/s de vitesse
       max: 0.6, // courbure maximale (radians, en bord d'écran)
       depth: 0.22, // recul en profondeur des fenêtres courbées (fraction de la hauteur d'écran)
+      // Pente prise entre le centre de l'élément et son bord qui avance (0 : au centre ; 1 : au bord) : les grands
+      // médias, centrés quand on les regarde, se déforment aussi (scrollFx.ts).
+      lead: 0.6,
     },
 
     // Cadre du contenu mobile, en px de maquette depuis les bords (hors maquette).
@@ -526,6 +549,230 @@ export const config = {
       // large que l'écran ; plateau plus étroit.
       mobile: { top: 66, base: 0.95, aspect: 0.59 },
     },
+  },
+
+  // Page Projects (/projects ; src/projects/projectsView.ts pour le texte et les fruits cliquables,
+  // src/scene/projectsScene.ts pour la 3D ; croquis Figma CASE 169:68, frame 1440×1024 ; demande du DA, décembre
+  // 2026) : un grand arbre 3D vert, cousin du Fuji d'About 2 (même laque, mêmes fleurs), dont les 5 fruits sont les
+  // cases. Positions en px de maquette depuis le centre de l'écran (x vers la droite, y vers le bas), à l'échelle
+  // --u ; durées en secondes. Tout est calculé, rien à charger (sauf les chiffres 3D, déjà ceux de l'accueil).
+  projects: {
+    // Arbre (3e version, retour du DA : « l'arbre est archi pas organique », photo d'un vrai arbre à l'appui ; « la
+    // séparation entre les branches et les troncs doit se faire de manière organique ») : un tronc presque droit qui
+    // sort du bas de l'écran ; au-dessus, la ramure pousse vers le feuillage et se divise d'elle-même, peu à peu
+    // (colonisation de l'espace, src/scene/treeSkeleton.ts) ; épaisseurs du modèle des tuyaux. Le gros bois est une
+    // seule surface en chrome, chaque branche fondue dans celle qui la porte (src/scene/woodMesh.ts) ; les fines
+    // branches sont des tubes. Feuilles en laque verte au bout des fines branches, quelques fleurs roses. Le fond de
+    // l'arbre pâlit vers le blanc (profondeur). Silhouette du croquis ; le haut juste sous le header.
+    tree: {
+      top: 88, // rien au-dessus (px de maquette depuis le haut de l'écran) : juste sous le header
+      // La couronne (CROWN dans projectsScene.ts, pour l'écran de référence 1512×949) s'étire sur un écran plus haut, au
+      // plus de stretch (pas en largeur : « un peu trop horizontal ») ; dock : sur ordinateur, rien à moins de tant de
+      // px de l'horloge et du music player.
+      stretch: 1.3,
+      dock: 50,
+      // Zoom (retour du DA : « beaucoup plus zoomé, je veux voir que la fin du tronc ») : l'arbre est calculé comme avant,
+      // puis agrandi zoom fois ; bottom : le point de l'arbre (px sous le centre, avant zoom) qui tombe en bas de l'écran
+      // (la fourche est à trunk.fork). Les fruits, leur taille et le texte ne bougent pas. { zoom: 1, bottom: 474.5 } :
+      // l'arbre entier, comme avant.
+      zoom: { zoom: 1.8, bottom: 360 },
+      mobileZoom: { zoom: 1.5, bottom: 320 },
+      // Le header (et sur mobile l'horloge et le music player) passe au-dessus de l'arbre zoomé, sur une brume blanche :
+      // [blanche (amount) jusqu'à tant de px du bord, plus rien à tant de px].
+      edge: { amount: 0.82, top: [62, 150] as [number, number], mobileBottom: [96, 190] as [number, number] },
+      // Tronc (retour du DA : « fais partir l'arbre de plus bas, fais-le grandir », « un côté un peu grandiose ») : il
+      // monte presque droit du bas de l'écran (x : px à droite du centre) jusqu'à sa première fourche (fork : px sous
+      // le centre de l'écran), bas et massif ; r : rayon à la fourche et en bas ; z : profondeur. open : sous la
+      // couronne, une voûte où rien ne pousse, autour de la fourche et du tronc (à partir de open[0] px sous la
+      // fourche, négatif : au-dessus ; demi-largeur open[1], + open[2] par px vers le bas) : on y voit les grosses
+      // branches monter, et le bas de la couronne remonte vers le tronc, comme sur la photo du DA.
+      // (retour du DA : « zoome un peu dedans » : tronc, racines, bois, feuilles ~15 % plus gros qu'à la 4e version)
+      trunk: { x: 18, fork: 290, z: -190, r: [50, 68] as [number, number], open: [-150, 105, 0.85] as [number, number, number] },
+      // Racines : au pied du tronc, des contreforts qui s'évasent vers le bas de l'écran et s'y
+      // enfoncent, fondus dans le tronc : [écart au bout (px), profondeur au bout (px), départ au-dessus du bas de
+      // l'écran (px), rayon au départ (px)].
+      roots: [
+        [-178, 16, 122, 34],
+        [182, -9, 116, 34],
+        [-78, 90, 90, 22],
+        [96, -90, 96, 25],
+        [38, 96, 72, 18],
+      ] as [number, number, number, number][],
+      // (sur mobile, plus petites : elles restent entre l'horloge et le music player)
+      mobileRoots: [
+        [-62, 8, 54, 13],
+        [64, -6, 50, 13],
+        [24, 40, 36, 9],
+      ] as [number, number, number, number][],
+      mobileTrunk: { x: 14, fork: 262, z: -150, r: [18, 25] as [number, number], open: [-30, 36, 0.8] as [number, number, number] },
+      clear: [226, 58] as [number, number], // demi-largeur et demi-hauteur de la zone du texte : rien devant (desktop)
+      mobileClear: [160, 64] as [number, number],
+      // Pousse : points semés dans la silhouette, pas (px), distance où un point est atteint, rayon d'attraction,
+      // montée des branches, hasard de chaque pas, hauteur sous la fourche où le tronc donne encore des branches,
+      // lissage du tracé. Réglages [au haut du tronc, au loin, à tant de px de bois de là] : up, la montée ; split, le
+      // bois au moins entre deux divisions (sinon la ramure part en éventail) ; angle, l'écart au plus d'une branche qui
+      // part avec le bois qui la porte ; turn, le virage au plus à chaque pas (le gros bois courbe doucement) (degrés) ;
+      // minAngle : écart au moins avec la suite du bois.
+      grow: {
+        points: 1700, step: 9, kill: 32, influence: 150, wander: 0.25, sprout: 120, smooth: 4, minAngle: 28,
+        up: [1.0, 0.0, 520] as [number, number, number],
+        split: [100, 20, 520] as [number, number, number],
+        angle: [26, 50, 340] as [number, number, number],
+        turn: [3, 18, 520] as [number, number, number],
+      },
+      mobileGrow: {
+        points: 560, step: 6, kill: 20, influence: 90, wander: 0.25, sprout: 70, smooth: 4, minAngle: 28,
+        up: [1.0, 0.0, 260] as [number, number, number],
+        split: [54, 14, 260] as [number, number, number],
+        angle: [26, 50, 180] as [number, number, number],
+        turn: [3, 18, 260] as [number, number, number],
+      },
+      // Bois : rayon des bouts (px) ; union douce aux raccords (× le rayon de la branche qui part : le col) ; au-dessus
+      // de rMesh px de rayon, une seule surface maillée en voxels de voxel px (en dessous : des tubes) ; cannelures du
+      // tronc (part du rayon ; 0 : plus fines que les voxels, elles crénelaient) ; taper : le bois s'affine au plus de
+      // tant de px par px (pas de marche aux divisions) ; collar : le col au pied d'une branche (part de son rayon en plus).
+      wood: { tip: 1.5, blend: 0.7, rMesh: 5, voxel: 2.5, mobileVoxel: 1.5, flute: 0, taper: 0.12, collar: 0.1 },
+      seed: 41, // le hasard de l'arbre (un autre nombre, un autre arbre)
+      clump: { radius: 39, twigs: 0 }, // au bout des fines branches : rameaux en éventail (longueur, nombre + 0 ou 1)
+      // Feuilles : écart le long des fines branches, longueur (px), feuilles du bouquet au bout ; tips : elles
+      // poussent sur les branches qui ne portent plus que tips bouts.
+      leaves: { spacing: 13, size: [26, 39] as [number, number], mobileSize: [17, 26] as [number, number], tip: 4, tips: 1 },
+      flowers: 0.1, // part des rameaux qui finissent aussi par une fleur rose
+      flutter: 0.12, // les feuilles frémissent (radians, on twos)
+      fog: { near: 150, far: 420, amount: 0.25 }, // le fond pâlit vers le blanc (profondeur derrière l'écran, px)
+      // Derrière le texte, le feuillage continue mais recule et pâlit dans une brume blanche (le texte reste lisible) :
+      // amount au centre, fondu sur feather px autour de la zone du texte (clear).
+      haze: { amount: 0.32, feather: 70, mobileFeather: 48 },
+      // Une petite brume aussi derrière chaque chiffre (le chrome vert se perdait dans les feuilles) : rayon (× la
+      // taille du chiffre), fondu (px), force.
+      digitHaze: { radius: 0.55, feather: 14, amount: 0.62 },
+      bark: 'chrome' as const, // reflets du tronc et des branches (voir ambiences : le chrome des curseurs)
+      look: { ambience: 'chrome', key: [-0.4, 0.6, 1], ambient: 0.4, f0: 0.35, reflection: 1.8 } as const, // laque des feuilles
+      back: { color: '#e4fff0', mix: 0.4 }, // revers des feuilles, plus pâle
+      sway: { deg: 0.5, period: 7 }, // balancement de l'arbre autour du pied du tronc (on twos)
+      mobileScale: 0.78, // silhouette sur mobile (× celle du desktop) : on en voit le centre
+    },
+    // Arrivée, à chaque ouverture (2,5 s) : le tronc monte, les branches poussent du tronc vers les bords (tout est
+    // poussé à `branches` s), les feuilles et les fleurs s'ouvrent au passage, puis les fruits poussent.
+    // ring : durée d'ouverture d'un anneau de branche ; pop : d'une feuille ; fruits : [début, fin].
+    intro: { branches: 1.9, ring: 0.2, pop: 0.38, fruits: [1.8, 2.5] as [number, number] },
+    green: '#41f373', // feuilles, tiges, coulures des fruits
+    pink: '#ff1fb4', // peau des fruits, pétales
+    red: '#c4001c', // la trace de bisou (Take Care), en rouge à lèvres brillant
+    asphalt: '#141414', // le circuit (F1)
+    // Fruits (retour du DA : « des pommes avec des peaux d'orange », « le côté rugueux de l'orange mais en chromé,
+    // apporte un peu de profondeur », plus petits ; puis « moins boule de Noël ») : une pomme en laque rose satinée,
+    // un peu chromée, la peau couverte de pores (carte de normales calculée une fois, src/scene/peel.ts) avec leur
+    // ombre ; queue en chrome, une feuille. Chacun pend d'un petit pédoncule parti de la branche la plus proche.
+    fruit: {
+      size: 45, // diamètre (px de maquette ; retour du DA : « les oranges en plus petit, genre ×0,7 » : avant 64)
+      mobileSize: 32,
+      z: -64, // profondeur (px) : devant le feuillage
+      stem: 0.36, // longueur de la queue (× le diamètre)
+      leaf: 0.5, // la feuille sur la queue (× le diamètre)
+      swing: { deg: 3.5, period: 3.6 }, // chacun se balance sous sa queue (on twos)
+      spin: 10, // un tour (s) pour le NDA en mosaïque (particularité en attente)
+      wobble: 14, // ils oscillent sur eux-mêmes de ± wobble degrés : les reflets glissent sur les pores
+      digit: 19, // le chiffre entouré à côté (px) : la taille de ceux des pages projets
+      // La peau (retour du DA : « moins boule de Noël ») : une laque rose satinée, avec 35 % de chrome (metal) ; reflets
+      // du studio doux fruitSatin (voir ambiences).
+      skin: { ambience: 'fruitSatin', key: [-0.45, 0.6, 0.9], ambient: 0.42, f0: 0.3, reflection: 1.2, metal: 0.35 } as const,
+      // Forme : hauteur / largeur, plus large en haut qu'en bas, creux de la queue (profondeur, largeur en radians),
+      // petit creux en bas, cinq bosses vers le bas.
+      apple: { squash: 0.93, shoulder: 0.11, top: 0.3, topWidth: 0.4, bottom: 0.04, bottomWidth: 0.26, lobes: 0.022 },
+      // Peau d'orange : écart des pores (× le rayon), profondeur (× le rayon), largeur (× l'écart), pores fins (écart,
+      // profondeur), ombre au fond des pores, ombre du creux de la queue, texels ; shadow : force de l'ombre.
+      peel: {
+        spacing: 0.12,
+        depth: 0.009, // (avant 0,012 : « réduis un peu la texture peau d'orange »)
+        width: 0.42,
+        fine: [0.045, 0.0022] as [number, number],
+        ao: 0.38,
+        cavity: 0.45,
+        size: [512, 256] as [number, number],
+        shadow: 1,
+      },
+      // Laque du bisou (particularité en attente) : éclairage de studio.
+      look: { ambience: 'studio', key: [-0.4, 0.6, 1], ambient: 0.5, f0: 0.15, reflection: 1.1 } as const,
+    },
+    // Particularités des fruits (circuit F1, ver de BTSO, chaînette de Longtemps, bisou de Take Care, NDA en
+    // mosaïque) : en attente (DA : « pour l'instant des pommes », « on verra plus tard pour les animations »).
+    extras: false,
+    // Les 5 fruits, dans l'ordre des numéros. pos : centre ; mobile : centre sur mobile (402 px de large) ;
+    // digit : où est le chiffre ; card : vers où s'ouvre le carré au survol (coin contre coin).
+    fruits: [
+      { id: 'formula-one', pos: [-326, -24], mobile: [-104, -176], digit: 'top-left', card: 'bottom-left' },
+      { id: 'btso', pos: [-26, -225], mobile: [20, -206], digit: 'top-right', card: 'bottom-left' },
+      { id: 'longtemps', pos: [305, -114], mobile: [118, -158], digit: 'top-left', mobileDigit: 'top-right', card: 'top-right' },
+      { id: 'take-care', pos: [-323, 344], mobile: [-108, 192], digit: 'top-left', card: 'top-right' },
+      { id: 'nda', pos: [480, 208], mobile: [112, 214], digit: 'top-right', card: 'top-left' },
+    ] as { id: string; pos: [number, number]; mobile: [number, number]; digit: Corner; mobileDigit?: Corner; card: Corner }[],
+    // Survol : le fruit brille (lueur qui respire, halo rose flou), grandit un peu ; une miniature s'ouvre à côté.
+    hover: { scale: 1.08, halo: 2.4, breathe: 2.2, ease: 6 },
+    // La miniature (demande du DA : « plus grosses et horizontales ») : 16:9, coin contre coin avec le fruit (px de
+    // maquette). Sur mobile, plus petite, centrée sous le texte (son haut à mobileTop px sous le centre de l'écran : le
+    // plus long texte finit 60 px sous le centre) : au coin de son fruit, elle couvrait un autre fruit. Vidéos : CARDS
+    // dans scripts/optimize-assets.mjs.
+    card: { size: [240, 135] as [number, number], mobileSize: [176, 99] as [number, number], mobileTop: 66 },
+    // Texte du centre : style et taille de la bio, 480 px au plus (il ne touche jamais un fruit) ; fondu flou au
+    // changement ; en quittant un fruit, petit délai avant le retour au texte de repos (pas de clignotement).
+    text: { size: 17.67, mobileSize: 19.318, width: 480, mobileWidth: 353, fade: 0.2, blur: 6, leave: 0.25, appear: 1.6 },
+    nda: { mosaic: 16, area: 1.9 }, // NDA : rendu dans une cible de 16 × 16, agrandie sans lissage (× le diamètre)
+    // F1 : un circuit autour du fruit, comme l'anneau de Saturne (le rythme de ses virages vient du tracé de Monaco),
+    // asphalte, vibreurs rouges et blancs, ligne de départ en damier ; une petite F1 blanche en fait le tour.
+    // radius, width : rayon (milieu de la piste) et largeur (× le rayon du fruit) ; tilt : inclinaison (degrés) ;
+    // lap : un tour (s) ; kerbs : couleurs des vibreurs.
+    track: { radius: 1.42, width: 0.26, tilt: [24, 9] as [number, number], lap: 4.5, kerbs: ['#e8001c', '#ffffff'] as [string, string] },
+    // BTSO : trois trous de ver (rayon en radians) ; un ver vert, en anneaux, en sort toutes les 1,8 à 3,6 s (et au
+    // survol), se tortille, puis rentre. length : sa longueur dehors (× le rayon du fruit).
+    worm: { hole: 0.2, every: [1.8, 3.6] as [number, number], out: 2.4, length: 0.62 },
+    // Longtemps : chaînette en chrome argent (elle ressort sur le vert et le rose), maillons, longueur et petite boule
+    // au bout (× le diamètre).
+    chain: { links: 10, length: 1.0, pendant: 0.065, ambience: 'studio' as const },
+    shake: { deg: 16, duration: 0.9 }, // clic sur un fruit pas mûr : il se secoue sur sa tige
+  },
+
+  // Pages case (/projects/formula-one, /projects/longtemps ; src/cases/). Positions en px de maquette : la maquette
+  // Longtemps fait 1440 de large, on la centre à l'écran à l'échelle --u (comme l'accueil).
+  cases: {
+    // Longtemps en avant-première (demande du DA) : toute la page floutée sauf les textes (blur : px de maquette), les
+    // images finales ne s'ouvrent plus, et un panneau vert « OUT JANUARY 15/01 » au centre de l'écran, dessiné comme le
+    // bouton « PROJET + ». false : la page en clair.
+    teaser: { longtemps: true, blur: 22 },
+    // FORMULA ONE (draft du DA, F1.png, 1440 × 18 121) : grille de 8 colonnes de 143,125 px (gouttière 25) dans le grand
+    // cadre, colonne du récit = colonnes 2 à 7. Écarts réguliers (demande du DA : « uniformise les marges et les
+    // espacements »), px de maquette : tight (légende sous un visuel, rangées d'une grille), label (petit titre → son
+    // visuel), head (titre de section → contenu, texte → visuel, deux blocs de texte), list (lignes des logos), sub
+    // (entre deux parties), section (entre deux sections), panel (haut du panneau sombre → premier texte), end (fin).
+    f1: {
+      // bar / group : entre deux bandes de couleur, entre deux groupes de bandes ; grid : mosaïque des mockups.
+      space: { tight: 16, label: 32, head: 48, list: 80, sub: 160, section: 240, panel: 200, end: 160, bar: 10, group: 30, grid: 25 },
+      panel: { color: '#111111', radius: 26 }, // panneau sombre (couleur et coins du draft)
+      posters: { step: 420 }, // px de scroll par affiche : la page s'arrête, les trois affiches montent une à une
+      vimeo: 'https://player.vimeo.com/video/1173575369', // « THE WHOLE SHOW » : la vidéo de l'ancien case
+    },
+    // Photos de référence trouvées sur le web (Longtemps, case/refs/) : true les affiche toutes, false les masque toutes.
+    // Masquées, aucune ne part dans public/ (relancer npm run assets cases après un changement) ; les autres images
+    // gardent leur place, sans case vide.
+    refs: false,
+    frame: { x: 61, y: 135, w: 1320, h: 749 }, // grand cadre vidéo du haut (maquette Longtemps)
+    anchor: 509.5, // au départ, le milieu du grand cadre est au milieu de l'écran (comme les pages de l'accueil)
+    button: { y: 946 }, // bouton « PROJET + » sous le cadre (maquette Longtemps : 62 px sous le cadre)
+    // Fin de page : le cadre de fin (Longtemps : le précase, lien vers la chaîne YouTube), les crédits, les liens.
+    end: { gap: 54, credits: 62, links: 40, bottom: 160 },
+    reveal: { from: 0.94, duration: 0.8, rise: 26, stagger: 0.05 }, // apparition des images dispersées (haut à 94 % de l'écran)
+    trace: { from: 0.9, to: 0.3 }, // le logo se trace pendant que son milieu passe de 90 % à 30 % de la hauteur de l'écran
+    neon: { at: 0.72 }, // le néon s'allume quand son milieu passe à 72 % de l'écran (se rallume à chaque passage)
+    swing: { amplitude: 2.2, period: 2.6, kick: 0.0045, spring: 9, damping: 1.4, max: 9 }, // porte-clés (degrés, s)
+    tremble: { fps: 12, move: 0.7, turn: 0.45 }, // croquis « on twos » : 12 poses par seconde, px de maquette et degrés
+    plans: { from: 0.95, to: 0.5, stagger: 0.09, blink: 1.2 }, // plans tracés (de gauche à droite), caméras qui clignotent (s)
+    // Take Care : les traits verts des annotations du feed se tracent (l'un après l'autre) pendant que le milieu du
+    // téléphone passe de 90 % à 45 % de la hauteur de l'écran.
+    callouts: { from: 0.9, to: 0.45, stagger: 0.12 },
+    finals: { slide: 80 }, // les 4 rangées de fin glissent en sens opposés (px de maquette, de part et d'autre)
+    lightbox: { veil: 0.6, blur: 14, margin: 60 }, // agrandissement au clic (comme le voile du Mail)
+    // Mobile (hors maquette) : récit centré, images sur 2 colonnes (Longtemps garde son côté dispersé).
+    mobile: { margin: 20, gap: 14, column: 0.5, text: 12, scatter: 0.55 },
   },
 
   // « MAIL COPIED » (clic sur Mail : l'adresse est copiée) : tout l'écran s'assombrit et se floute, une

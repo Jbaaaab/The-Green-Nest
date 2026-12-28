@@ -781,5 +781,22 @@
       "video": "/about/freelance-era.mp4",
       "poster": "/about/freelance-era.webp"
     }
+  },
+  "projects": {
+    "formulaOne": {
+      "video": "/projects/formula-one.mp4",
+      "poster": "/projects/formula-one.webp"
+    },
+    "longtemps": {
+      "video": "/projects/longtemps.mp4",
+      "poster": "/projects/longtemps.webp"
+    },
+    "takeCare": {
+      "video": "/projects/take-care.mp4",
+      "poster": "/projects/take-care.webp"
+    },
+    "btso": {
+      "image": "/projects/btso.webp"
+    }
   }
 }

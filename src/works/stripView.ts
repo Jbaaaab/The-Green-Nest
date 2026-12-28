@@ -58,6 +58,8 @@ export class StripView {
   private travel = 0; // longueur du défilement horizontal (px écran)
   private gridCy = 0;
   private mainCy = 0;
+  private gridH = 0; // hauteurs : le twist penche les grands médias (scrollFx.ts)
+  private mainH = 0;
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /**
@@ -184,12 +186,14 @@ export class StripView {
     const plan = (this.plan = this.planner(W, H, u, mobile));
     this.placeColumns();
     this.gridCy = plan.top + plan.height / 2;
+    this.gridH = plan.height;
     this.grid.style.transformOrigin = `50% ${this.gridCy}px`;
 
     const main = plan.main;
     if (this.main && main) {
       Object.assign(this.main.style, { left: `${main.x}px`, top: `${main.y}px`, width: `${main.w}px`, height: `${main.h}px` });
       this.mainCy = main.y + main.h / 2;
+      this.mainH = main.h;
       this.glow?.resize(main.w, main.h, u);
     }
 
@@ -267,13 +271,13 @@ export class StripView {
     const vx = pinned && !reduced && this.cfg.twist ? velocity : 0;
 
     // La page monte ou descend avec le scroll, et se courbe comme les autres (twist vertical).
-    const page = (el: HTMLElement, cy: number) => {
-      const fx = drum(cy - off - H / 2, H, vy);
+    const page = (el: HTMLElement, cy: number, size: number) => {
+      const fx = drum(cy - off - H / 2, H, vy, size);
       el.style.transform = off === 0 && fx.rotX === 0 ? '' : `translate3d(0, ${-off}px, ${fx.z}px) rotateX(${fx.rotX}rad)`;
     };
-    page(this.grid, this.gridCy);
+    page(this.grid, this.gridCy, this.gridH);
     if (this.main) {
-      page(this.main, this.mainCy);
+      page(this.main, this.mainCy, this.mainH);
       this.main.style.visibility = 'visible';
     }
 
@@ -285,7 +289,7 @@ export class StripView {
 
     // Le halo suit la bande (page et défilement) et apparaît avec elle.
     if (this.halo) {
-      const fx = drum(this.gridCy - off - H / 2, H, vy);
+      const fx = drum(this.gridCy - off - H / 2, H, vy, this.gridH);
       const { x: sx, y: sy } = this.haloScale;
       this.halo.style.transform = `translate3d(${shift}px, ${-off}px, ${fx.z}px) rotateX(${fx.rotX}rad) scale(${sx}, ${sy})`;
       this.halo.style.opacity = String(config.works.glow.opacity * arrive * arrive);

@@ -16,6 +16,7 @@ export type Ambience = {
   horizon: RGB; // couleur à l'horizon
   sky: RGB; // couleur du haut
   horizonLine?: { color: RGB; width: number; intensity: number }; // ligne d'horizon nette (look chrome)
+  horizonY?: number; // hauteur de l'horizon (0 : à l'équateur de l'objet ; négatif : plus bas)
   lights: readonly Light[];
 };
 
@@ -34,7 +35,9 @@ function makeEnv(a: Ambience): (x: number, y: number, z: number, out: number[]) 
     const len = Math.hypot(l.dir[0], l.dir[1], l.dir[2]);
     return { ...l, x: l.dir[0] / len, y: l.dir[1] / len, z: l.dir[2] / len };
   });
+  const y0 = a.horizonY ?? 0;
   return (x, y, z, out) => {
+    y -= y0;
     const up = smooth(-0.05, 0.6, y);
     const down = smooth(0.05, -0.6, y);
     for (let c = 0; c < 3; c++) out[c] = a.horizon[c] * (1 - up - down) + a.sky[c] * up + a.floor[c] * down;
@@ -102,15 +105,18 @@ export type Lacquer = {
   ambient: number; // part de la couleur dans l'ombre
   f0: number; // reflet de face ; monte vers 1 sur les bords (Fresnel)
   reflection: number; // force des reflets de l'environnement
+  metal?: number; // part de chrome pur mêlée à la laque (0 : laque ; 1 : chrome) : un métal satiné
 };
 
 /**
  * Laque colorée : la couleur (RGB linéaire) éclairée par une lumière douce ; les sources lumineuses
  * de l'environnement s'y reflètent avec leur vraie couleur (pas mélangées au rose), plus fort sur les
- * bords (Fresnel). Le fond sombre de l'HDRI ne se reflète pas : la teinte reste lisible.
+ * bords (Fresnel). Le fond sombre de l'HDRI ne se reflète pas : la teinte reste lisible. Avec `metal`,
+ * un peu de chrome pur par-dessus : un métal satiné (les fruits de la page Projects).
  */
 export function buildLacquerMatcap(base: readonly [number, number, number], look: Lacquer, size = 256): Texture {
-  const name = `lacquer:${look.ambience}:${base.map((v) => v.toFixed(4)).join(',')}`;
+  // (le réglage fait partie du nom : deux laques de même couleur mais plus ou moins brillantes ne se confondent pas)
+  const name = `lacquer:${look.ambience}:${base.map((v) => v.toFixed(4)).join(',')}:${look.key.join(',')}:${look.ambient}:${look.f0}:${look.reflection}:${look.metal ?? 0}`;
   const hit = cache.get(name);
   if (hit) return hit;
   const a = config.ambiences[look.ambience] as Ambience;
@@ -125,7 +131,8 @@ export function buildLacquerMatcap(base: readonly [number, number, number], look
     for (let c = 0; c < 3; c++) rgb[c] = 1 - Math.exp(-rgb[c] * a.exposure);
     const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
     const w = Math.min(1, fresnel * look.reflection * smooth(0.2, 0.8, lum));
-    for (let c = 0; c < 3; c++) out[c] = toSRGB(base[c] * lit * (1 - w) + rgb[c] * w);
+    const m = look.metal ?? 0;
+    for (let c = 0; c < 3; c++) out[c] = toSRGB((base[c] * lit * (1 - w) + rgb[c] * w) * (1 - m) + rgb[c] * m);
   });
 }
 

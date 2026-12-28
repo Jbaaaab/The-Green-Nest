@@ -30,7 +30,7 @@ const MAX_LEAVES = 160;
 const MAX_PETALS = 640;
 const MAX_HEARTS = 80;
 // Couronnes de pétales : [nombre, ouverture fermée → ouverte (degrés depuis l'axe), longueur (× diamètre), décalage].
-const FLOWER_RINGS: [number, [number, number], number, number][] = [
+export const FLOWER_RINGS: [number, [number, number], number, number][] = [
   [6, [8, 80], 0.5, 0], // extérieure
   [4, [4, 42], 0.36, 0.5], // intérieure, plus fermée
 ];
@@ -128,14 +128,14 @@ function bladeGeometry(width: (t: number) => number, fold: number, bend: (t: num
   return g;
 }
 
-const leafGeometry = () =>
+export const leafGeometry = () =>
   bladeGeometry(
     (t) => 0.3 * Math.pow(Math.sin(Math.PI * t), 0.75) * (1 - 0.25 * t),
     0.55,
     (t) => -0.22 * t * t,
   );
 
-const petalGeometry = () =>
+export const petalGeometry = () =>
   bladeGeometry(
     (t) => 0.36 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.6),
     -0.45, // creusé : le pétale fait une coupe

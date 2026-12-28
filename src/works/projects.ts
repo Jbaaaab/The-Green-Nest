@@ -28,6 +28,7 @@ export type Project = {
   side: SideMedia[];
   columns?: { ratio: number; rows: number }[]; // posters : colonnes (format de leurs cases, nombre de cases), dans l'ordre de side
   link?: string; // lien externe (nouvel onglet) : clic sur la grande vidéo
+  page?: string; // a sa page case (/projects/<page>) : le clic sur la grande vidéo l'ouvre (à la place du lien externe)
   roles?: string[]; // ce que le DA a fait sur le projet : le « + » du bouton vert les déplie (textes du DA)
   fr: ProjectText; // version française
 };
@@ -75,6 +76,7 @@ const LIST: Omit<Project, 'section'>[] = [
     main: { kind: 'video', ...media.longtemps.main }, // le précase (6 s, en boucle)
     side: [],
     link: 'https://www.youtube.com/channel/UCP9Gi6CObkBgustzOim7EvA',
+    page: 'longtemps',
     roles: ['3D Modeling', 'Art Direction', 'Titling'], // « Titleling » dans le message du DA : corrigé
     fr: {
       lines: [
@@ -93,7 +95,7 @@ const LIST: Omit<Project, 'section'>[] = [
     lines: [
       'FORMULA ONE',
       `A FULL REBRAND${gap(13)}FOR DIGITAL AND LIVE TV PRODUCTION`,
-      `PRODUCED IN COLLABORATION${gap(11)}WITH MAXENCE AUBERT AND MATHIS COURVILLERS`,
+      `PRODUCED IN COLLABORATION${gap(11)}WITH MAXENCE AUBERT AND MATHIS COURVILLIERS`,
       `MADE BY FANS WITH LOVE${gap(11)}AND SICKNESS`,
     ],
     textWidth: 667,
@@ -103,12 +105,13 @@ const LIST: Omit<Project, 'section'>[] = [
     // L'ancien case F1 (ancien site). Adresse Vercel de l'ancien projet : elle reste valable quand le nom de
     // domaine passe sur ce site (designer-with-a-monstera.art/work/f1.html, elle, ne le sera plus).
     link: 'https://monstera-site.vercel.app/work/f1.html',
+    page: 'formula-one',
     roles: ['Art Direction', 'Motion Design'],
     fr: {
       lines: [
         'FORMULA ONE',
         `UN REBRANDING COMPLET${gap(13)}POUR LE DIGITAL ET LA TV EN DIRECT`,
-        `PRODUIT EN COLLABORATION${gap(11)}AVEC MAXENCE AUBERT ET MATHIS COURVILLERS`,
+        `PRODUIT EN COLLABORATION${gap(11)}AVEC MAXENCE AUBERT ET MATHIS COURVILLIERS`,
         `FAIT PAR DES FANS AVEC AMOUR${gap(11)}ET MALADIE`,
       ],
       textWidth: 667,
@@ -130,6 +133,7 @@ const LIST: Omit<Project, 'section'>[] = [
     main: { kind: 'video', ...media.takeCare.main },
     side: media.takeCare.side,
     link: 'https://www.instagram.com/take.care.beauty/',
+    page: 'take-care',
     roles: ['Art Direction', 'Motion Design'],
     fr: {
       lines: [

@@ -90,15 +90,20 @@ button {
   display: none;
 }
 
-/* « About » (ex-Monstera, ex-Works), « Brands » (le pong, ex-About) et « FR » (la langue), aux places de la
-   maquette About. */
-.nav-about {
+/* « Projects » (l'arbre, à la place d'About), « About » (à la place de Brands), « Brands » (le pong, une colonne
+   plus loin) et « FR » (la langue) : demande du DA, décembre 2026. */
+.nav-projects {
   left: var(--works-x);
   top: var(--header-y);
 }
 
-.nav-brands {
+.nav-about {
   left: var(--about-x);
+  top: var(--header-y);
+}
+
+.nav-brands {
+  left: var(--brands-x);
   top: var(--header-y);
 }
 
@@ -127,6 +132,7 @@ button {
 
 /* Zones de clic agrandies sans changer le visuel (cibles tactiles plus confortables). */
 .brand::after,
+.nav-projects::after,
 .nav-about::after,
 .nav-brands::after,
 .nav-lang::after,
@@ -272,15 +278,17 @@ button {
   visibility: hidden;
 }
 
-/* Page About (src/router.ts) : les pages de l'accueil restent en place mais invisibles (le scroll ne bouge pas),
-   le dock revient (il est sur la maquette About). */
-.is-about :is(.landing, .works, .works-texts, .works-nav, .project-btn, .footer, .trail) {
+/* Pages About, Projects et case (src/router.ts) : les pages de l'accueil restent en place mais invisibles (le scroll
+   ne bouge pas), le dock revient (il est sur les maquettes About et Projects). Leurs enfants aussi : les fenêtres se
+   remettent visibles et cliquables d'elles-mêmes (sinon un clic sur l'arbre ouvrait la vidéo de l'accueil cachée dessous). */
+:is(.is-about, .is-projects, .is-case) :is(.landing, .works, .works-texts, .works-nav, .project-btn:not(.case-btn), .footer, .trail),
+:is(.is-about, .is-projects, .is-case) :is(.landing, .works, .works-texts, .works-nav, .footer, .trail) * {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-.is-about .dock {
+:is(.is-about, .is-projects, .is-case) .dock {
   opacity: 1;
   visibility: visible;
 }

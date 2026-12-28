@@ -368,14 +368,17 @@ html:not(.has-3d-digits) .works-nav__item.is-current {
 }
 
 /* Mobile (hors maquette) : la place manque à côté du titre ; les rôles s'affichent au-dessus du bouton,
-   dans une étiquette verte qui peut passer à la ligne. */
+   dans une étiquette verte qui peut passer à la ligne. Sur une ligne, elle a la hauteur du bouton et son texte
+   à la même place (comme toutes les étiquettes vertes du site). */
 @media (max-width: 767px) {
   .project-btn__roles {
     left: 0;
     top: auto;
     bottom: calc(100% + 4 * var(--u));
+    box-sizing: border-box;
+    min-height: var(--pbtn-h);
     max-width: calc(100vw - 2 * var(--pbtn-left));
-    padding: calc(2 * var(--u)) calc(var(--pbtn-w) * 0.0676);
+    padding: calc(var(--pbtn-h) * 0.1667) calc(var(--pbtn-w) * 0.0676) 0;
     background: var(--color-green);
     white-space: normal;
     width: max-content;

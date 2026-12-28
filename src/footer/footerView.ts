@@ -127,6 +127,7 @@ export class FooterView {
     const place = (el: HTMLElement, left: number, top: number, width: number, height?: number) => {
       Object.assign(el.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: height === undefined ? '' : `${height}px` });
       el.dataset.cy = String(top + (height ?? 0) / 2);
+      el.dataset.h = String(height ?? 0); // le twist penche les grands médias (scrollFx.ts)
     };
     this.root.style.setProperty('--persp', `${perspectiveFor(H)}px`);
 
@@ -170,7 +171,7 @@ export class FooterView {
     const moving = pageY > 0 && !reduced;
     const move = (el: HTMLElement, speed: number, extra = '') => {
       const y = pageY * speed;
-      const fx = moving ? drum(Number(el.dataset.cy) + y - H / 2, H, velocity) : { rotX: 0, z: 0 };
+      const fx = moving ? drum(Number(el.dataset.cy) + y - H / 2, H, velocity, Number(el.dataset.h)) : { rotX: 0, z: 0 };
       el.style.transform =
         y === 0 && fx.rotX === 0 && !extra ? '' : `translate3d(0, ${y}px, ${fx.z}px) rotateX(${fx.rotX}rad) ${extra}`;
     };

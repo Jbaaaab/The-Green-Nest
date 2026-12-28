@@ -1,0 +1,1940 @@
+{
+  "formulaOne": {
+    "top": {
+      "video": "/work/formula-one/case/top.mp4",
+      "poster": "/work/formula-one/case/top.webp",
+      "w": 1600,
+      "h": 900
+    },
+    "images": {
+      "classement-02": {
+        "src": "/work/formula-one/case/classement-02.webp",
+        "w": 1296,
+        "h": 730
+      },
+      "classement-03": {
+        "src": "/work/formula-one/case/classement-03.webp",
+        "w": 1296,
+        "h": 730
+      },
+      "compteur": {
+        "src": "/work/formula-one/case/compteur.webp",
+        "w": 184,
+        "h": 111
+      },
+      "fastest-lap": {
+        "src": "/work/formula-one/case/fastest-lap.webp",
+        "w": 1055,
+        "h": 102
+      },
+      "fia-1": {
+        "src": "/work/formula-one/case/fia-1.webp",
+        "w": 895,
+        "h": 94
+      },
+      "fia-2": {
+        "src": "/work/formula-one/case/fia-2.webp",
+        "w": 895,
+        "h": 94
+      },
+      "fia-3": {
+        "src": "/work/formula-one/case/fia-3.webp",
+        "w": 895,
+        "h": 94
+      },
+      "frame-f1-netflix": {
+        "src": "/work/formula-one/case/frame-f1-netflix.webp",
+        "w": 766,
+        "h": 1043
+      },
+      "frame-film-f1": {
+        "src": "/work/formula-one/case/frame-film-f1.webp",
+        "w": 766,
+        "h": 1043
+      },
+      "frame-gp": {
+        "src": "/work/formula-one/case/frame-gp.webp",
+        "w": 766,
+        "h": 1043
+      },
+      "last-lap-qualif": {
+        "src": "/work/formula-one/case/last-lap-qualif.webp",
+        "w": 1142,
+        "h": 173
+      },
+      "last-lap-tryout": {
+        "src": "/work/formula-one/case/last-lap-tryout.webp",
+        "w": 1142,
+        "h": 173
+      },
+      "last-lap": {
+        "src": "/work/formula-one/case/last-lap.webp",
+        "w": 1142,
+        "h": 173
+      },
+      "leaderboard-hors-champs": {
+        "src": "/work/formula-one/case/leaderboard-hors-champs.webp",
+        "w": 496,
+        "h": 1058
+      },
+      "leaderboard-overtake": {
+        "src": "/work/formula-one/case/leaderboard-overtake.webp",
+        "w": 376,
+        "h": 998
+      },
+      "leaderboard-qualif-1": {
+        "src": "/work/formula-one/case/leaderboard-qualif-1.webp",
+        "w": 229,
+        "h": 998
+      },
+      "leaderboard-qualif-2": {
+        "src": "/work/formula-one/case/leaderboard-qualif-2.webp",
+        "w": 409,
+        "h": 998
+      },
+      "leaderboard-race-1": {
+        "src": "/work/formula-one/case/leaderboard-race-1.webp",
+        "w": 229,
+        "h": 998
+      },
+      "leaderboard-race-2": {
+        "src": "/work/formula-one/case/leaderboard-race-2.webp",
+        "w": 409,
+        "h": 998
+      },
+      "leaderboard-red": {
+        "src": "/work/formula-one/case/leaderboard-red.webp",
+        "w": 380,
+        "h": 997
+      },
+      "leaderboard-safety": {
+        "src": "/work/formula-one/case/leaderboard-safety.webp",
+        "w": 380,
+        "h": 997
+      },
+      "leaderboard-tryout-1": {
+        "src": "/work/formula-one/case/leaderboard-tryout-1.webp",
+        "w": 229,
+        "h": 998
+      },
+      "leaderboard-tryout-2": {
+        "src": "/work/formula-one/case/leaderboard-tryout-2.webp",
+        "w": 409,
+        "h": 998
+      },
+      "leaderboard-yellow": {
+        "src": "/work/formula-one/case/leaderboard-yellow.webp",
+        "w": 380,
+        "h": 997
+      },
+      "logo-f1": {
+        "src": "/work/formula-one/case/logo-f1.webp",
+        "w": 519,
+        "h": 140
+      },
+      "logo-qualif": {
+        "src": "/work/formula-one/case/logo-qualif.webp",
+        "w": 519,
+        "h": 140
+      },
+      "logo-tryout": {
+        "src": "/work/formula-one/case/logo-tryout.webp",
+        "w": 519,
+        "h": 140
+      },
+      "lowerthrd-alex": {
+        "src": "/work/formula-one/case/lowerthrd-alex.webp",
+        "w": 797,
+        "h": 111
+      },
+      "lowerthrd-leclerc": {
+        "src": "/work/formula-one/case/lowerthrd-leclerc.webp",
+        "w": 806,
+        "h": 120
+      },
+      "lowerthrd-lewis": {
+        "src": "/work/formula-one/case/lowerthrd-lewis.webp",
+        "w": 771,
+        "h": 122
+      },
+      "lowerthrd-max": {
+        "src": "/work/formula-one/case/lowerthrd-max.webp",
+        "w": 731,
+        "h": 116
+      },
+      "lowerthrd-piastri": {
+        "src": "/work/formula-one/case/lowerthrd-piastri.webp",
+        "w": 802,
+        "h": 119
+      },
+      "lowerthrd-sainz": {
+        "src": "/work/formula-one/case/lowerthrd-sainz.webp",
+        "w": 802,
+        "h": 119
+      },
+      "map": {
+        "src": "/work/formula-one/case/map.webp",
+        "w": 826,
+        "h": 1225
+      },
+      "pit-stop-alonso": {
+        "src": "/work/formula-one/case/pit-stop-alonso.webp",
+        "w": 590,
+        "h": 236
+      },
+      "pit-stop-leclerc": {
+        "src": "/work/formula-one/case/pit-stop-leclerc.webp",
+        "w": 590,
+        "h": 236
+      },
+      "pit-stop-norris": {
+        "src": "/work/formula-one/case/pit-stop-norris.webp",
+        "w": 590,
+        "h": 236
+      },
+      "pit-stop-sainz": {
+        "src": "/work/formula-one/case/pit-stop-sainz.webp",
+        "w": 590,
+        "h": 236
+      },
+      "points": {
+        "src": "/work/formula-one/case/points.webp",
+        "w": 916,
+        "h": 221
+      },
+      "race-leader": {
+        "src": "/work/formula-one/case/race-leader.webp",
+        "w": 946,
+        "h": 97
+      },
+      "race-story": {
+        "src": "/work/formula-one/case/race-story.webp",
+        "w": 957,
+        "h": 106
+      },
+      "radio-charles-leclerc": {
+        "src": "/work/formula-one/case/radio-charles-leclerc.webp",
+        "w": 824,
+        "h": 265
+      },
+      "radio-russel": {
+        "src": "/work/formula-one/case/radio-russel.webp",
+        "w": 824,
+        "h": 265
+      },
+      "radio-sainz": {
+        "src": "/work/formula-one/case/radio-sainz.webp",
+        "w": 824,
+        "h": 265
+      },
+      "starting-02": {
+        "src": "/work/formula-one/case/starting-02.webp",
+        "w": 960,
+        "h": 541
+      },
+      "versus-2": {
+        "src": "/work/formula-one/case/versus-2.webp",
+        "w": 1442,
+        "h": 102
+      },
+      "versus": {
+        "src": "/work/formula-one/case/versus.webp",
+        "w": 1442,
+        "h": 102
+      },
+      "mockup-1": {
+        "src": "/work/formula-one/case/mockup-1.webp",
+        "w": 1646,
+        "h": 970
+      },
+      "mockup-2": {
+        "src": "/work/formula-one/case/mockup-2.webp",
+        "w": 810,
+        "h": 456
+      },
+      "mockup-3": {
+        "src": "/work/formula-one/case/mockup-3.webp",
+        "w": 1110,
+        "h": 624
+      },
+      "mockup-4": {
+        "src": "/work/formula-one/case/mockup-4.webp",
+        "w": 810,
+        "h": 456
+      },
+      "mockup-5": {
+        "src": "/work/formula-one/case/mockup-5.webp",
+        "w": 1110,
+        "h": 624
+      },
+      "mockup-6": {
+        "src": "/work/formula-one/case/mockup-6.webp",
+        "w": 810,
+        "h": 456
+      },
+      "mockup-7": {
+        "src": "/work/formula-one/case/mockup-7.webp",
+        "w": 1110,
+        "h": 624
+      },
+      "mockup-8": {
+        "src": "/work/formula-one/case/mockup-8.webp",
+        "w": 810,
+        "h": 456
+      },
+      "typeface": {
+        "src": "/work/formula-one/case/typeface.webp",
+        "w": 1968,
+        "h": 749
+      }
+    },
+    "videos": {
+      "classement": {
+        "video": "/work/formula-one/case/classement.mp4",
+        "poster": "/work/formula-one/case/classement.webp",
+        "w": 1600,
+        "h": 900
+      },
+      "fiche-pilote": {
+        "video": "/work/formula-one/case/fiche-pilote.mp4",
+        "poster": "/work/formula-one/case/fiche-pilote.webp",
+        "w": 1600,
+        "h": 900
+      },
+      "head-to-head-grille": {
+        "video": "/work/formula-one/case/head-to-head-grille.mp4",
+        "poster": "/work/formula-one/case/head-to-head-grille.webp",
+        "w": 1600,
+        "h": 900
+      },
+      "lowerthrd": {
+        "video": "/work/formula-one/case/lowerthrd.mp4",
+        "poster": "/work/formula-one/case/lowerthrd.webp",
+        "w": 742,
+        "h": 274
+      },
+      "maps": {
+        "video": "/work/formula-one/case/maps.mp4",
+        "poster": "/work/formula-one/case/maps.webp",
+        "w": 666,
+        "h": 666
+      },
+      "radio": {
+        "video": "/work/formula-one/case/radio.mp4",
+        "poster": "/work/formula-one/case/radio.webp",
+        "w": 1118,
+        "h": 390
+      },
+      "transition": {
+        "video": "/work/formula-one/case/transition.mp4",
+        "poster": "/work/formula-one/case/transition.webp",
+        "w": 1600,
+        "h": 900
+      },
+      "transition-2": {
+        "video": "/work/formula-one/case/transition-2.mp4",
+        "poster": "/work/formula-one/case/transition-2.webp",
+        "w": 1600,
+        "h": 900
+      }
+    }
+  },
+  "takeCare": {
+    "top": null,
+    "images": {
+      "05-1": {
+        "src": "/work/take-care/case/05-1.webp",
+        "w": 687,
+        "h": 860
+      },
+      "3-1-1": {
+        "src": "/work/take-care/case/3-1-1.webp",
+        "w": 715,
+        "h": 893
+      },
+      "airdrop": {
+        "src": "/work/take-care/case/airdrop.webp",
+        "w": 708,
+        "h": 1259
+      },
+      "dsc3276-1": {
+        "src": "/work/take-care/case/dsc3276-1.webp",
+        "w": 264,
+        "h": 399
+      },
+      "feed": {
+        "src": "/work/take-care/case/feed.webp",
+        "w": 482,
+        "h": 857
+      },
+      "kuromi-1": {
+        "src": "/work/take-care/case/kuromi-1.webp",
+        "w": 328,
+        "h": 492
+      },
+      "miffy": {
+        "src": "/work/take-care/case/miffy.webp",
+        "w": 326,
+        "h": 492
+      }
+    },
+    "videos": {
+      "tickets-v2": {
+        "video": "/work/take-care/case/tickets-v2.mp4",
+        "poster": "/work/take-care/case/tickets-v2.webp",
+        "w": 994,
+        "h": 1768
+      },
+      "03-cut": {
+        "video": "/work/take-care/case/03-cut.mp4",
+        "poster": "/work/take-care/case/03-cut.webp",
+        "w": 1042,
+        "h": 1852
+      },
+      "02": {
+        "video": "/work/take-care/case/02.mp4",
+        "poster": "/work/take-care/case/02.webp",
+        "w": 992,
+        "h": 1240
+      },
+      "corporate-guuuurl-v2": {
+        "video": "/work/take-care/case/corporate-guuuurl-v2.mp4",
+        "poster": "/work/take-care/case/corporate-guuuurl-v2.webp",
+        "w": 742,
+        "h": 1320
+      },
+      "kuromi": {
+        "video": "/work/take-care/case/kuromi.mp4",
+        "poster": "/work/take-care/case/kuromi.webp",
+        "w": 742,
+        "h": 1320
+      },
+      "take-care-saint-valentin-v2": {
+        "video": "/work/take-care/case/take-care-saint-valentin-v2.mp4",
+        "poster": "/work/take-care/case/take-care-saint-valentin-v2.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      "stop-mo-trousse": {
+        "video": "/work/take-care/case/stop-mo-trousse.mp4",
+        "poster": "/work/take-care/case/stop-mo-trousse.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      "take-care-de-paques": {
+        "video": "/work/take-care/case/take-care-de-paques.mp4",
+        "poster": "/work/take-care/case/take-care-de-paques.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      "whatsinmybag": {
+        "video": "/work/take-care/case/whatsinmybag.mp4",
+        "poster": "/work/take-care/case/whatsinmybag.webp",
+        "w": 630,
+        "h": 1120
+      }
+    }
+  },
+  "longtemps": {
+    "page": [
+      1440,
+      12374
+    ],
+    "items": [
+      {
+        "id": "group-513072",
+        "x": 267,
+        "y": 1279,
+        "w": 905,
+        "h": 390,
+        "z": 0,
+        "section": "logo",
+        "fx": "trace",
+        "multiply": true,
+        "src": "/work/longtemps/case/group-513072.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/group-513072-green.webp",
+          "w": 256,
+          "h": 123,
+          "scale": 1
+        },
+        "sprites": [
+          [
+            36,
+            214,
+            8,
+            38,
+            158,
+            0
+          ],
+          [
+            58,
+            37,
+            8,
+            84,
+            0,
+            0
+          ],
+          [
+            138,
+            158,
+            16,
+            38,
+            141,
+            0
+          ],
+          [
+            144,
+            236,
+            60,
+            9,
+            78,
+            106
+          ],
+          [
+            154,
+            37,
+            7,
+            58,
+            19,
+            0
+          ],
+          [
+            178,
+            15,
+            38,
+            7,
+            139,
+            106
+          ],
+          [
+            207,
+            188,
+            9,
+            60,
+            9,
+            0
+          ],
+          [
+            291,
+            83,
+            24,
+            34,
+            167,
+            0
+          ],
+          [
+            297,
+            176,
+            49,
+            20,
+            0,
+            85
+          ],
+          [
+            336,
+            85,
+            18,
+            20,
+            237,
+            0
+          ],
+          [
+            349,
+            218,
+            52,
+            39,
+            74,
+            0
+          ],
+          [
+            374,
+            90,
+            7,
+            23,
+            192,
+            0
+          ],
+          [
+            414,
+            86,
+            36,
+            21,
+            200,
+            0
+          ],
+          [
+            448,
+            232,
+            38,
+            14,
+            149,
+            85
+          ],
+          [
+            506,
+            229,
+            59,
+            20,
+            50,
+            85
+          ],
+          [
+            530,
+            185,
+            32,
+            13,
+            188,
+            85
+          ],
+          [
+            548,
+            52,
+            13,
+            38,
+            127,
+            0
+          ],
+          [
+            567,
+            94,
+            38,
+            14,
+            110,
+            85
+          ],
+          [
+            607,
+            109,
+            26,
+            12,
+            221,
+            85
+          ],
+          [
+            649,
+            90,
+            38,
+            6,
+            0,
+            117
+          ],
+          [
+            700,
+            90,
+            38,
+            6,
+            39,
+            117
+          ],
+          [
+            708,
+            236,
+            61,
+            7,
+            178,
+            106
+          ],
+          [
+            786,
+            88,
+            38,
+            10,
+            0,
+            106
+          ],
+          [
+            795,
+            201,
+            12,
+            39,
+            61,
+            0
+          ],
+          [
+            842,
+            177,
+            33,
+            55,
+            27,
+            0
+          ],
+          [
+            845,
+            90,
+            38,
+            9,
+            39,
+            106
+          ]
+        ],
+        "sw": 905,
+        "sh": 390
+      },
+      {
+        "id": "head",
+        "x": 324,
+        "y": 1829,
+        "w": 792,
+        "h": 395,
+        "z": 0,
+        "section": "logo",
+        "fx": "neon",
+        "bbox": [
+          19,
+          21,
+          774,
+          373
+        ],
+        "src": "/work/longtemps/case/head.webp",
+        "sw": 792,
+        "sh": 395
+      },
+      {
+        "id": "billie",
+        "x": 0,
+        "y": 2320,
+        "w": 1440,
+        "h": 1014,
+        "z": 0,
+        "section": "billie",
+        "fx": "swing",
+        "bbox": [
+          193,
+          117,
+          1176,
+          850
+        ],
+        "src": "/work/longtemps/case/billie.webp",
+        "sw": 1440,
+        "sh": 1014
+      },
+      {
+        "id": "img-0132",
+        "x": 208,
+        "y": 3350,
+        "w": 421,
+        "h": 338,
+        "z": 0,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/img-0132.webp",
+        "sw": 842,
+        "sh": 676
+      },
+      {
+        "id": "image-14-2",
+        "x": 1109,
+        "y": 3361,
+        "w": 49,
+        "h": 67,
+        "z": 0,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-14-2.webp",
+        "sw": 98,
+        "sh": 134
+      },
+      {
+        "id": "image-9",
+        "x": 651,
+        "y": 3413,
+        "w": 335,
+        "h": 238,
+        "z": 0,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-9.webp",
+        "sw": 670,
+        "sh": 476
+      },
+      {
+        "id": "image-12",
+        "x": 1014,
+        "y": 3413,
+        "w": 58,
+        "h": 94,
+        "z": 0,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-12.webp",
+        "sw": 116,
+        "sh": 188
+      },
+      {
+        "id": "image-11",
+        "x": 1134,
+        "y": 3491,
+        "w": 79,
+        "h": 101,
+        "z": 0,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-11.webp",
+        "sw": 158,
+        "sh": 202
+      },
+      {
+        "id": "image-14",
+        "x": 928,
+        "y": 3520,
+        "w": 115,
+        "h": 157,
+        "z": 1,
+        "section": "story",
+        "fx": "tremble",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-14.webp",
+        "sw": 230,
+        "sh": 314
+      },
+      {
+        "id": "group-513069",
+        "x": 228,
+        "y": 3765,
+        "w": 455,
+        "h": 1316,
+        "z": 1,
+        "section": "story",
+        "fx": "rows",
+        "bbox": [
+          0,
+          0,
+          455,
+          1316
+        ],
+        "parts": [
+          {
+            "src": "/work/longtemps/case/group-513069-1.webp",
+            "y": 14,
+            "h": 442,
+            "drawing": true
+          },
+          {
+            "src": "/work/longtemps/case/group-513069-2.webp",
+            "y": 577,
+            "h": 247,
+            "drawing": true
+          },
+          {
+            "src": "/work/longtemps/case/group-513069-3.webp",
+            "y": 1010,
+            "h": 306,
+            "drawing": false
+          }
+        ],
+        "sw": 455,
+        "sh": 1316
+      },
+      {
+        "id": "group-513071",
+        "x": 758,
+        "y": 3765,
+        "w": 455,
+        "h": 1316,
+        "z": 0,
+        "section": "story",
+        "fx": "rows",
+        "bbox": [
+          0,
+          0,
+          455,
+          1316
+        ],
+        "parts": [
+          {
+            "src": "/work/longtemps/case/group-513071-1.webp",
+            "y": 14,
+            "h": 443,
+            "drawing": true
+          },
+          {
+            "src": "/work/longtemps/case/group-513071-2.webp",
+            "y": 577,
+            "h": 247,
+            "drawing": true
+          },
+          {
+            "src": "/work/longtemps/case/group-513071-3.webp",
+            "y": 1010,
+            "h": 306,
+            "drawing": false
+          }
+        ],
+        "sw": 455,
+        "sh": 1316
+      },
+      {
+        "id": "image-58",
+        "x": 1148,
+        "y": 5661,
+        "w": 82,
+        "h": 110,
+        "z": 1,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-58.webp",
+        "sw": 164,
+        "sh": 220
+      },
+      {
+        "id": "image-57",
+        "x": 1008,
+        "y": 5672,
+        "w": 51,
+        "h": 111,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-57.webp",
+        "sw": 102,
+        "sh": 222
+      },
+      {
+        "id": "image-49",
+        "x": 895,
+        "y": 5686,
+        "w": 65,
+        "h": 219,
+        "z": 1,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-49.webp",
+        "sw": 130,
+        "sh": 438
+      },
+      {
+        "id": "image-64",
+        "x": 122,
+        "y": 5710,
+        "w": 198,
+        "h": 86,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-64.webp",
+        "sw": 396,
+        "sh": 172
+      },
+      {
+        "id": "image-56",
+        "x": 1072,
+        "y": 5726,
+        "w": 85,
+        "h": 104,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-56.webp",
+        "sw": 170,
+        "sh": 208
+      },
+      {
+        "id": "image-59",
+        "x": 491,
+        "y": 5759,
+        "w": 120,
+        "h": 104,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-59.webp",
+        "sw": 240,
+        "sh": 208
+      },
+      {
+        "id": "image-65",
+        "x": 329,
+        "y": 5783,
+        "w": 71,
+        "h": 127,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-65.webp",
+        "sw": 142,
+        "sh": 254
+      },
+      {
+        "id": "image-55",
+        "x": 980,
+        "y": 5839,
+        "w": 354,
+        "h": 191,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-55.webp",
+        "sw": 708,
+        "sh": 382
+      },
+      {
+        "id": "image-62",
+        "x": 108,
+        "y": 5843,
+        "w": 100,
+        "h": 123,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-62.webp",
+        "sw": 200,
+        "sh": 246
+      },
+      {
+        "id": "image-15",
+        "x": 763,
+        "y": 5849,
+        "w": 139,
+        "h": 127,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-15.webp",
+        "sw": 278,
+        "sh": 254
+      },
+      {
+        "id": "image-63",
+        "x": 388,
+        "y": 5914,
+        "w": 204,
+        "h": 123,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-63.webp",
+        "sw": 408,
+        "sh": 246
+      },
+      {
+        "id": "image-60",
+        "x": 173,
+        "y": 5987,
+        "w": 125,
+        "h": 132,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-60.webp",
+        "sw": 250,
+        "sh": 264
+      },
+      {
+        "id": "tetetibz",
+        "x": 750,
+        "y": 6034,
+        "w": 210,
+        "h": 210,
+        "z": 0,
+        "section": "friends",
+        "bbox": [
+          19,
+          4.5,
+          203,
+          210
+        ],
+        "src": "/work/longtemps/case/tetetibz.webp",
+        "sw": 420,
+        "sh": 420
+      },
+      {
+        "id": "image-61",
+        "x": 55,
+        "y": 6102,
+        "w": 61,
+        "h": 128,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-61.webp",
+        "sw": 122,
+        "sh": 256
+      },
+      {
+        "id": "img-0187",
+        "x": 965,
+        "y": 6139,
+        "w": 232,
+        "h": 171,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/img-0187.webp",
+        "sw": 464,
+        "sh": 342
+      },
+      {
+        "id": "image-66",
+        "x": 449,
+        "y": 6178,
+        "w": 183,
+        "h": 114,
+        "z": 1,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/image-66.webp",
+        "sw": 366,
+        "sh": 228
+      },
+      {
+        "id": "lon-ms-ours-1",
+        "x": 132,
+        "y": 6269,
+        "w": 389,
+        "h": 219,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/lon-ms-ours-1.webp",
+        "sw": 778,
+        "sh": 438
+      },
+      {
+        "id": "img-0192",
+        "x": 833,
+        "y": 6349,
+        "w": 285,
+        "h": 212,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/img-0192.webp",
+        "sw": 570,
+        "sh": 424
+      },
+      {
+        "id": "img-0183",
+        "x": 1154,
+        "y": 6370,
+        "w": 226,
+        "h": 170,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/img-0183.webp",
+        "sw": 452,
+        "sh": 340
+      },
+      {
+        "id": "image-69",
+        "x": 537,
+        "y": 6455,
+        "w": 129,
+        "h": 205,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-69.webp",
+        "sw": 258,
+        "sh": 410
+      },
+      {
+        "id": "image-74",
+        "x": 126,
+        "y": 6522,
+        "w": 136,
+        "h": 123,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-74.webp",
+        "sw": 272,
+        "sh": 246
+      },
+      {
+        "id": "image-73",
+        "x": 368,
+        "y": 6577,
+        "w": 79,
+        "h": 75,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-73.webp",
+        "sw": 158,
+        "sh": 150
+      },
+      {
+        "id": "img-0199",
+        "x": 778,
+        "y": 6600,
+        "w": 309,
+        "h": 171,
+        "z": 0,
+        "section": "friends",
+        "multiply": true,
+        "src": "/work/longtemps/case/img-0199.webp",
+        "sw": 618,
+        "sh": 342
+      },
+      {
+        "id": "image-16",
+        "x": 1235,
+        "y": 6600,
+        "w": 138,
+        "h": 127,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-16.webp",
+        "sw": 276,
+        "sh": 254
+      },
+      {
+        "id": "image-70",
+        "x": 420,
+        "y": 6680,
+        "w": 96,
+        "h": 103,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-70.webp",
+        "sw": 192,
+        "sh": 206
+      },
+      {
+        "id": "image-67",
+        "x": 103,
+        "y": 6714,
+        "w": 129,
+        "h": 137,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-67.webp",
+        "sw": 258,
+        "sh": 274
+      },
+      {
+        "id": "image-48",
+        "x": 870,
+        "y": 6734,
+        "w": 72,
+        "h": 74,
+        "z": 1,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-48.webp",
+        "sw": 144,
+        "sh": 148
+      },
+      {
+        "id": "image-17",
+        "x": 1127,
+        "y": 6771,
+        "w": 117,
+        "h": 116,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-17.webp",
+        "sw": 234,
+        "sh": 232
+      },
+      {
+        "id": "image-33",
+        "x": 932,
+        "y": 6808,
+        "w": 83,
+        "h": 72,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-33.webp",
+        "sw": 166,
+        "sh": 144
+      },
+      {
+        "id": "image-71",
+        "x": 272,
+        "y": 6887,
+        "w": 123,
+        "h": 185,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-71.webp",
+        "sw": 246,
+        "sh": 370
+      },
+      {
+        "id": "image-52",
+        "x": 786,
+        "y": 6887,
+        "w": 166,
+        "h": 167,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-52.webp",
+        "sw": 332,
+        "sh": 334
+      },
+      {
+        "id": "capture-decran-2025-10-30-122748",
+        "x": 468,
+        "y": 6899,
+        "w": 145,
+        "h": 143,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/capture-decran-2025-10-30-122748.webp",
+        "sw": 290,
+        "sh": 286
+      },
+      {
+        "id": "image-51",
+        "x": 991,
+        "y": 6971,
+        "w": 136,
+        "h": 145,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-51.webp",
+        "sw": 272,
+        "sh": 290
+      },
+      {
+        "id": "image-53",
+        "x": 1143,
+        "y": 7026,
+        "w": 112,
+        "h": 223,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-53.webp",
+        "sw": 224,
+        "sh": 446
+      },
+      {
+        "id": "image-54",
+        "x": 833,
+        "y": 7093,
+        "w": 137,
+        "h": 274,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-54.webp",
+        "sw": 274,
+        "sh": 548
+      },
+      {
+        "id": "image-68",
+        "x": 119,
+        "y": 7098,
+        "w": 202,
+        "h": 189,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-68.webp",
+        "sw": 404,
+        "sh": 378
+      },
+      {
+        "id": "image-72",
+        "x": 494,
+        "y": 7169,
+        "w": 130,
+        "h": 189,
+        "z": 0,
+        "section": "friends",
+        "src": "/work/longtemps/case/image-72.webp",
+        "sw": 260,
+        "sh": 378
+      },
+      {
+        "id": "gare",
+        "x": 60,
+        "y": 7828,
+        "w": 241,
+        "h": 240,
+        "z": 0,
+        "section": "sets",
+        "fx": "plan",
+        "multiply": true,
+        "src": "/work/longtemps/case/gare.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/gare-green.webp",
+          "w": 256,
+          "h": 126,
+          "scale": 2
+        },
+        "sprites": [
+          [
+            51.5,
+            173,
+            39.5,
+            63,
+            0,
+            0
+          ],
+          [
+            112,
+            105,
+            15.5,
+            16,
+            80,
+            0
+          ],
+          [
+            113.5,
+            85,
+            12.5,
+            11.5,
+            112,
+            0
+          ],
+          [
+            114,
+            69,
+            11,
+            9,
+            138,
+            0
+          ]
+        ],
+        "sw": 482,
+        "sh": 480
+      },
+      {
+        "id": "rue-2-1",
+        "x": 306,
+        "y": 7828,
+        "w": 361,
+        "h": 240,
+        "z": 0,
+        "section": "sets",
+        "fx": "plan",
+        "multiply": true,
+        "src": "/work/longtemps/case/rue-2-1.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/rue-2-1-green.webp",
+          "w": 354,
+          "h": 172,
+          "scale": 2
+        },
+        "sprites": [
+          [
+            17,
+            96,
+            12.5,
+            2,
+            87,
+            126
+          ],
+          [
+            30.5,
+            96,
+            12.5,
+            2,
+            113,
+            126
+          ],
+          [
+            43,
+            96,
+            13.5,
+            2,
+            139,
+            126
+          ],
+          [
+            56.5,
+            68.5,
+            283,
+            62,
+            0,
+            1
+          ],
+          [
+            217.5,
+            116,
+            13.5,
+            16,
+            59,
+            126
+          ],
+          [
+            233.5,
+            107.5,
+            29,
+            23,
+            0,
+            126
+          ]
+        ],
+        "sw": 722,
+        "sh": 480
+      },
+      {
+        "id": "cafe-2",
+        "x": 672,
+        "y": 7828,
+        "w": 240,
+        "h": 240,
+        "z": 1,
+        "section": "sets",
+        "fx": "plan",
+        "src": "/work/longtemps/case/cafe-2.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/cafe-2-green.webp",
+          "w": 478,
+          "h": 408,
+          "scale": 2
+        },
+        "sprites": [
+          [
+            7.5,
+            84.5,
+            206.5,
+            153.5,
+            0,
+            0
+          ],
+          [
+            68.5,
+            122,
+            39.5,
+            50,
+            0,
+            308
+          ]
+        ],
+        "sw": 480,
+        "sh": 480
+      },
+      {
+        "id": "bureau",
+        "x": 893,
+        "y": 7828,
+        "w": 241,
+        "h": 240,
+        "z": 0,
+        "section": "sets",
+        "fx": "plan",
+        "multiply": true,
+        "src": "/work/longtemps/case/bureau.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/bureau-green.webp",
+          "w": 256,
+          "h": 67,
+          "scale": 2
+        },
+        "sprites": [
+          [
+            180,
+            133.5,
+            19,
+            33.5,
+            0,
+            0
+          ],
+          [
+            204.5,
+            129,
+            20.5,
+            29.5,
+            39,
+            0
+          ]
+        ],
+        "sw": 482,
+        "sh": 480
+      },
+      {
+        "id": "chambre",
+        "x": 1139,
+        "y": 7828,
+        "w": 241,
+        "h": 240,
+        "z": 0,
+        "section": "sets",
+        "fx": "plan",
+        "multiply": true,
+        "src": "/work/longtemps/case/chambre.webp",
+        "atlas": {
+          "src": "/work/longtemps/case/chambre-green.webp",
+          "w": 256,
+          "h": 164,
+          "scale": 2
+        },
+        "sprites": [
+          [
+            80,
+            51.5,
+            60.5,
+            82,
+            0,
+            0
+          ],
+          [
+            206.5,
+            198,
+            29,
+            28,
+            122,
+            0
+          ]
+        ],
+        "sw": 482,
+        "sh": 480
+      },
+      {
+        "id": "whatsapp-image-2025-03-19-at-13-01-15-copie",
+        "x": 1008,
+        "y": 8080,
+        "w": 116,
+        "h": 128,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/whatsapp-image-2025-03-19-at-13-01-15-copie.webp",
+        "sw": 232,
+        "sh": 256
+      },
+      {
+        "id": "escalator-1",
+        "x": 84,
+        "y": 8131,
+        "w": 83,
+        "h": 67,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/escalator-1.webp",
+        "sw": 83,
+        "sh": 67
+      },
+      {
+        "id": "image-83",
+        "x": 273,
+        "y": 8224,
+        "w": 196,
+        "h": 137,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/image-83.webp",
+        "sw": 392,
+        "sh": 274
+      },
+      {
+        "id": "caisse-auto-1",
+        "x": 41,
+        "y": 8300,
+        "w": 156,
+        "h": 87,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/caisse-auto-1.webp",
+        "sw": 312,
+        "sh": 174
+      },
+      {
+        "id": "image-84",
+        "x": 556,
+        "y": 8304,
+        "w": 193,
+        "h": 88,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/image-84.webp",
+        "sw": 386,
+        "sh": 176
+      },
+      {
+        "id": "4",
+        "x": 800,
+        "y": 8304,
+        "w": 293,
+        "h": 165,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/4.webp",
+        "sw": 586,
+        "sh": 330
+      },
+      {
+        "id": "image-76",
+        "x": 224,
+        "y": 8383,
+        "w": 293,
+        "h": 158,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/image-76.webp",
+        "sw": 586,
+        "sh": 316
+      },
+      {
+        "id": "1",
+        "x": 1143,
+        "y": 8423,
+        "w": 222,
+        "h": 125,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/1.webp",
+        "sw": 444,
+        "sh": 250
+      },
+      {
+        "id": "3-1",
+        "x": 719,
+        "y": 8504,
+        "w": 159,
+        "h": 89,
+        "z": 0,
+        "section": "sets",
+        "src": "/work/longtemps/case/3-1.webp",
+        "sw": 318,
+        "sh": 178
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122520",
+        "x": 60,
+        "y": 8677,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122520.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122520-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122910",
+        "x": 801,
+        "y": 8677,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122910.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122910-large.webp",
+          "w": 1598,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122948",
+        "x": 1093,
+        "y": 8677,
+        "w": 287,
+        "h": 162,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122948.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122948-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 574,
+        "sh": 324
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122748",
+        "x": 129,
+        "y": 8873,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122748.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122748-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122815",
+        "x": 422,
+        "y": 8873,
+        "w": 292,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122815.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122815-large.webp",
+          "w": 1600,
+          "h": 835
+        },
+        "sw": 292,
+        "sh": 161
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122650",
+        "x": 733,
+        "y": 8874,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122650.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122650-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122636",
+        "x": 1026,
+        "y": 8874,
+        "w": 285,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122636.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122636-large.webp",
+          "w": 1595,
+          "h": 900
+        },
+        "sw": 570,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122722",
+        "x": 228,
+        "y": 9069,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122722.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122722-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122801",
+        "x": 522,
+        "y": 9069,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122801.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122801-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122710",
+        "x": 813,
+        "y": 9069,
+        "w": 287,
+        "h": 162,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122710.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122710-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 574,
+        "sh": 324
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122621",
+        "x": 68,
+        "y": 9265,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122621.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122621-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122534",
+        "x": 359,
+        "y": 9265,
+        "w": 287,
+        "h": 162,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122534.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122534-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 574,
+        "sh": 324
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122453",
+        "x": 788,
+        "y": 9265,
+        "w": 286,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122453.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122453-large.webp",
+          "w": 1600,
+          "h": 900
+        },
+        "sw": 572,
+        "sh": 322
+      },
+      {
+        "id": "capture-d-ecran-2026-12-28-122822",
+        "x": 1079,
+        "y": 9265,
+        "w": 285,
+        "h": 161,
+        "z": 0,
+        "section": "finals",
+        "fx": "final",
+        "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122822.webp",
+        "large": {
+          "src": "/work/longtemps/case/capture-d-ecran-2026-12-28-122822-large.webp",
+          "w": 1593,
+          "h": 900
+        },
+        "sw": 570,
+        "sh": 322
+      }
+    ]
+  }
+}

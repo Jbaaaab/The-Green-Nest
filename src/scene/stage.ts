@@ -22,6 +22,8 @@ export class Stage {
   readonly site = new Group();
   /** 3D de la page About (la montagne et ses fleurs) : seulement sur la page About. */
   readonly about = new Group();
+  /** 3D de la page Projects (l'arbre et ses fruits) : seulement sur la page Projects. */
+  readonly projects = new Group();
   readonly overlay = new Scene();
   readonly camera: PerspectiveCamera;
   viewport: Viewport;
@@ -40,7 +42,7 @@ export class Stage {
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.autoClear = false;
 
-    this.scene.add(this.site, this.about);
+    this.scene.add(this.site, this.about, this.projects);
     this.camera = new PerspectiveCamera(config.stage.fov, 1, 1, 10000);
     this.viewport = this.measure();
     this.applySize();
@@ -105,8 +107,10 @@ export class Stage {
     // Popup « Brands » ouverte (elle est sous ce canvas) ou animation du Mail (la scène est figée sous son
     // voile) : seule la couche overlay (le curseur, l'enveloppe) est dessinée.
     const page = document.documentElement.classList;
-    this.site.visible = !page.contains('is-about'); // page About : sa 3D et la pluie Insta, pas celle de l'accueil
-    this.about.visible = !this.site.visible;
+    // Chaque page a sa 3D (la pluie Insta, elle, reste partout) ; la page d'un case n'en a pas.
+    this.about.visible = page.contains('is-about');
+    this.projects.visible = page.contains('is-projects');
+    this.site.visible = !this.about.visible && !this.projects.visible && !page.contains('is-case');
     if (!page.contains('is-brands') && !page.contains('is-mail')) this.renderer.render(this.scene, this.camera);
     if (this.overlay.children.length) {
       this.renderer.clearDepth();

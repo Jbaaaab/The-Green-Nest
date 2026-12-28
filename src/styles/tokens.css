@@ -13,6 +13,7 @@
   --color-bg: #ffffff;
   --color-text: #000000;
   --color-green: #41f373;
+  --color-pink: #ff039f; /* rose flash (logo Instagram 3D) : légendes de Longtemps, étiquettes roses de F1, liens */
 
   /* Typo */
   --font: 'Epilogue', system-ui, sans-serif;
@@ -30,6 +31,8 @@
   --nav-size: calc(14 * var(--u));
   --works-x: calc(25% + 35 * var(--u));
   --about-x: calc(37.5% + 23 * var(--u));
+  /* Brands, une colonne plus loin depuis l'arrivée de Projects (demande du DA, décembre 2026). */
+  --brands-x: calc(50% + 11 * var(--u));
   /* Bouton de langue (maquette About, frame 1440) : dans la 7e colonne de la grille (75 %), comme Works et About
      dans les leurs (le « F » à 1178 px, bord gauche du texte à 1177 = 75 % + 97). */
   --lang-x: calc(75% + 97 * var(--u));
@@ -91,9 +94,11 @@
     --brand-icon: calc(9.345 * var(--u));
     --brand-gap: calc(12.46 * var(--u));
     --nav-size: calc(10.902 * var(--u));
-    --works-x: calc(95 * var(--u));
-    --about-x: calc(170 * var(--u));
-    --lang-x: calc(245 * var(--u)); /* hors maquette : même écart que de About à Brands */
+    /* Hors maquette : Projects, About, Brands et FR à écarts égaux (31 px) entre DWAM et Instagram / Mail. */
+    --works-x: calc(87 * var(--u));
+    --about-x: calc(165 * var(--u));
+    --brands-x: calc(229 * var(--u));
+    --lang-x: calc(299 * var(--u));
     --contact-right: calc(10 * var(--u));
     --contact-y: calc(10 * var(--u));
     --contact-size: calc(9.345 * var(--u));

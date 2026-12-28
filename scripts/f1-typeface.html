@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Spécimen typo de la page FORMULA ONE (draft du DA : « TYPEFACE »), rendu en image avec les polices installées sur
+  le poste du DA (Clash Display, Neue Haas Grotesk Display Pro) : les polices ne partent pas en ligne, seulement l'image.
+  Colonnes de la grille de la page (colonne du récit : 983,75 px, trois colonnes à 0, 336,25 et 672,5).
+  Rendu (2x, fond transparent), depuis la racine du projet :
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --hide-scrollbars --force-device-scale-factor=2
+      --default-background-color=00000000 --window-size=984,404 --screenshot="assets-src/work/formula one/typeface/TYPEFACE.png"
+      "file:///<chemin du projet>/scripts/f1-typeface.html?fonts=file:///C:/Users/<toi>/AppData/Local/Microsoft/Windows/Fonts/"
+  puis npm run assets cases (→ public/work/formula-one/case/typeface.webp).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // Polices installées sur le poste (elles ne partent pas en ligne) : leur dossier est passé dans l'adresse,
+      // ?fonts=file:///C:/Users/<toi>/AppData/Local/Microsoft/Windows/Fonts/ (dossier des polices installées pour toi).
+      const dir = new URLSearchParams(location.search).get('fonts') ?? '';
+      const faces = [['Clash',400,'ClashDisplay-Regular.otf'], ['Clash',500,'ClashDisplay-Medium.otf'], ['Clash',600,'ClashDisplay-Semibold.otf'], ['Clash',700,'ClashDisplay-Bold.otf'], ['Haas',100,'NeueHaasDisplayThin.ttf'], ['Haas',300,'NeueHaasDisplayLight.ttf'], ['Haas',400,'NeueHaasDisplayRoman.ttf'], ['Haas',500,'NeueHaasDisplayMediu.ttf']];
+      const css = faces.map(([family, weight, file]) => `@font-face { font-family: ${family}; font-weight: ${weight}; src: url('${dir}${file}'); }`);
+      document.head.append(Object.assign(document.createElement('style'), { textContent: css.join('\n') }));
+    </script>
+    <style>
+      html, body { margin: 0; background: transparent; }
+      body { width: 983.75px; color: #fff; -webkit-font-smoothing: antialiased; }
+      .row { position: relative; display: grid; grid-template-columns: 336.25px 336.25px 311.25px; align-items: start; }
+      .row + .row { margin-top: 64px; }
+      p { margin: 0; }
+      .name { font-size: 52px; line-height: 1.08; letter-spacing: -0.01em; }
+      .weights { font-size: 27px; line-height: 1.32; }
+      .sample { padding-top: 14px; }
+      .t { font-size: 12.5px; line-height: 1.2; }
+      .s { font-size: 12px; line-height: 1.2; margin: 3px 0 7px; opacity: 0.92; }
+      .b { font-size: 11px; line-height: 1.2; opacity: 0.92; }
+      .clash { font-family: Clash; }
+      .haas { font-family: Haas; }
+      .haas .name { font-size: 48px; line-height: 1.16; letter-spacing: -0.02em; }
+      .haas .weights { font-size: 26px; line-height: 1.4; padding-top: 6px; }
+      .haas .t { font-size: 14px; }
+      .haas .s { font-size: 13px; }
+      .haas .b { font-size: 11.5px; line-height: 1.15; }
+    </style>
+  </head>
+  <body>
+    <div class="row clash">
+      <p class="name"><span style="font-weight: 400">Clash</span><br /><span style="font-weight: 600">Display</span></p>
+      <p class="weights"><span style="font-weight: 400">Regular</span><br /><span style="font-weight: 500">Medium</span><br /><span style="font-weight: 600">Semibold</span><br /><span style="font-weight: 700">Bold</span></p>
+      <div class="sample">
+        <p class="t" style="font-weight: 600">Lorem ipsum dolor sit</p>
+        <p class="s" style="font-weight: 400">Sed ut perspiciatis unde omnis iste</p>
+        <p class="b" style="font-weight: 400">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      </div>
+    </div>
+    <div class="row haas">
+      <p class="name"><span style="font-weight: 300">Neue Haas</span><br /><span style="font-weight: 400">Grotesk</span><br /><span style="font-weight: 500">Display Pro</span></p>
+      <p class="weights"><span style="font-weight: 100">Thin</span><br /><span style="font-weight: 300">Light</span><br /><span style="font-weight: 400">Regular</span><br /><span style="font-weight: 500">Medium</span></p>
+      <div class="sample">
+        <p class="t" style="font-weight: 500">Charles Leclerc insane overtake</p>
+        <p class="s" style="font-weight: 400">One of the 10 best Overtake in F1 history</p>
+        <p class="b" style="font-weight: 400">Charles Leclerc drove like crazy and went for a record lap in about 21 seconds in the Spa-Francorchamps track. Probably the most insane moment in Formula One since Ayrton Senna drove full speed, and on purpose, into Alain Prost. He did this whole thing, while listening to “You Belong With Me” from Taylor Swift, blasting full volume in his car</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -9,3 +9,10 @@ Thumbs.db
 # Sources trop lourdes pour GitHub (gardées en local seulement)
 assets-src/work/social-media/
 assets-src/work/videos/
+
+# Pages case : photos de référence trouvées sur le web (le repo est public)
+assets-src/work/longtemps/case/refs/
+# Dépôt brut des exports des cases (doublons de formula one/, refs web de Longtemps) : local seulement
+assets-src/work/cases/
+# Pages case : originaux HD de Longtemps (42 Mo, trouvés dans les Téléchargements du DA) : local seulement
+assets-src/work/longtemps/case/hd/

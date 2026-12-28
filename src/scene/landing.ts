@@ -2,6 +2,7 @@ import { config } from '../config';
 import { WorkTrail } from '../ui/workTrail';
 import { nav } from '../nav';
 import { PROJECTS } from '../works/projects';
+import { onPage, page } from '../router';
 import { AboutScene } from './aboutScene';
 import { Cursor3D } from './cursor';
 import { DarumaMountain } from './darumaMountain';
@@ -72,6 +73,17 @@ export async function initLanding3D(canvas: HTMLCanvasElement): Promise<void> {
 
   // Montagne et fleurs de la page About (About 2) : construites à sa première ouverture.
   AboutScene.watch(stage);
+  // Arbre et fruits de la page Projects : module chargé (et arbre construit) à sa première ouverture.
+  let projects = false;
+  const openProjects = () => {
+    if (projects) return;
+    projects = true;
+    import('./projectsScene')
+      .then(({ ProjectsScene }) => ProjectsScene.watch(stage))
+      .catch((err) => console.error('Arbre indisponible :', err));
+  };
+  if (page === 'projects') openProjects();
+  onPage((p) => p === 'projects' && openProjects());
 
   // Enveloppe 3D du « MAIL COPIED » (clic sur Mail).
   stage.add(new MailEnvelope(stage));

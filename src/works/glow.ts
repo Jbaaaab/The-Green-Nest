@@ -60,9 +60,11 @@ export class Glow {
     this.el.style.filter = `blur(${localBlur.toFixed(3)}px) saturate(${saturate})`;
   }
 
-  /** Redessine la miniature depuis une image (chargée) ou une vidéo (avec une image affichable). */
-  paint(source: HTMLImageElement | HTMLVideoElement): void {
-    const ready = source instanceof HTMLVideoElement ? source.readyState >= 2 : source.complete && source.naturalWidth > 0;
+  /** Redessine la miniature depuis une image (chargée), une vidéo (avec une image affichable) ou un canvas. */
+  paint(source: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement): void {
+    const ready =
+      source instanceof HTMLCanvasElement ||
+      (source instanceof HTMLVideoElement ? source.readyState >= 2 : source.complete && source.naturalWidth > 0);
     if (!ready) return;
     try {
       this.ctx.drawImage(source, PAD, PAD, SIZE, SIZE);

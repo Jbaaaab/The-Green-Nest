@@ -54,6 +54,7 @@ export class AboutView {
   private active: StepView | null = null;
   private two: AboutTwo;
   private centers = { rail: 0, stack: 0, early: 0 }; // milieux (px depuis le haut), pour le twist au scroll
+  private stackH = 0; // hauteur de la pile (le twist penche les grands médias, scrollFx.ts)
 
   private mobileQuery = window.matchMedia('(max-width: 767px)');
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -282,6 +283,7 @@ export class AboutView {
       stack: oy + ((tops[tops.length - 1] + tops[0] + h) / 2) * s * u,
       early: this.early.offsetTop + this.early.offsetHeight / 2,
     };
+    this.stackH = (tops[tops.length - 1] - tops[0] + h) * s * u;
     this.two.layout(W, H, u, mobile);
     this.scrolled(aboutScroll.scroll, aboutScroll.velocity);
   }
@@ -291,13 +293,13 @@ export class AboutView {
     const H = this.H;
     const moving = v !== 0 && !this.reduced.matches;
     const on = s < H; // encore à l'écran
-    for (const [el, cy] of [
-      [this.rail, this.centers.rail],
-      [this.stack, this.centers.stack],
-      [this.early, this.centers.early],
+    for (const [el, cy, size] of [
+      [this.rail, this.centers.rail, 0],
+      [this.stack, this.centers.stack, this.stackH],
+      [this.early, this.centers.early, 0],
     ] as const) {
       el.style.visibility = on ? '' : 'hidden';
-      const fx = moving ? drum(cy - s - H / 2, H, v) : { rotX: 0, z: 0 };
+      const fx = moving ? drum(cy - s - H / 2, H, v, size) : { rotX: 0, z: 0 };
       el.style.transform = s === 0 && fx.rotX === 0 ? '' : `translate3d(0, ${-s}px, ${fx.z}px) rotateX(${fx.rotX}rad)`;
     }
   }

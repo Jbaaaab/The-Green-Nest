@@ -1,0 +1,105 @@
+/* ---------- Page Projects (src/projects/projectsView.ts ; la 3D : src/scene/projectsScene.ts) ---------- */
+
+/* Au-dessus du canvas (le texte, les fruits cliquables et leur miniature), sans bloquer le reste. */
+.projects {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:root:not(.is-projects) .projects {
+  display: none;
+}
+
+/* Texte du centre : style et taille de la bio, centré, en noir plein (pas en négatif : vert sur vert). */
+.projects__text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  width: max-content;
+  max-width: calc(var(--say-width) * var(--u));
+  translate: -50% -50%;
+  font-size: calc(var(--say-size) * var(--u));
+  font-weight: var(--weight-bold);
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+  color: #000;
+}
+
+/* Deux calques superposés : fondu flou court au changement. */
+.projects__say {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin: 0;
+  white-space: pre-wrap; /* les trous voulus ; une ligne trop longue passe à la ligne dans son trou */
+  opacity: 0;
+  filter: blur(calc(var(--say-blur) * var(--u)));
+  transition:
+    opacity var(--say-fade) ease,
+    filter var(--say-fade) ease;
+}
+
+.projects__say.is-on {
+  opacity: 1;
+  filter: none;
+}
+
+.projects__seg {
+  white-space: nowrap;
+}
+
+/* Fruits : un rond transparent sur chacun (curseur CLICK!, clavier, lecteurs d'écran). */
+.projects__fruit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.projects__fruit:focus-visible {
+  outline-offset: calc(2 * var(--u));
+}
+
+/* La miniature qui s'ouvre au survol (16:9), coin contre coin avec le fruit. */
+.projects__card {
+  position: absolute;
+  background: var(--color-green);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.18s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.projects__card.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.projects__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+canvas.projects__media {
+  image-rendering: pixelated; /* la mosaïque du NDA, sans lissage (pas les images : BTSO) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__say,
+  .projects__card {
+    transition: none;
+  }
+}
+
+/* L'arbre zoomé passe sous le header et le dock : ils restent au-dessus du canvas (sur une brume blanche, config.projects.tree.edge). */
+.is-projects :is(.header, .dock) {
+  z-index: 7;
+}
