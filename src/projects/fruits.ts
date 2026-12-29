@@ -69,6 +69,7 @@ export const FRUITS: Fruit[] = [
   {
     number: 5,
     name: 'NDA',
+    page: 'nda',
     lines: {
       en: ['NDA', `I’D LOVE TO TELL YOU${gap(10)}BUT I SIGNED A PAPER`],
       fr: ['NDA', `J’AIMERAIS BIEN T’EN PARLER${gap(10)}MAIS J’AI SIGNÉ UN PAPIER`],

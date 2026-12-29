@@ -90,42 +90,21 @@ button {
   display: none;
 }
 
-/* « Projects » (l'arbre), « About » et « Brands » (le pong) : demande du DA, décembre 2026. Projects à --works-x,
-   About et Brands collés derrière lui à écart fixe (--nav-gap ; DA : « réduis l'espacement, bouge pas Projects ») :
-   le même écart en anglais et en français. Sur mobile, chacun à sa place (--about-x, --brands-x). */
-.nav-main {
+/* « Projects » (l'arbre, à la place d'About), « About » (à la place de Brands), « Brands » (le pong, une colonne
+   plus loin) et « FR » (la langue) : demande du DA, décembre 2026. */
+.nav-projects {
   left: var(--works-x);
   top: var(--header-y);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--nav-gap);
 }
 
-.nav-main > * {
-  position: relative;
+.nav-about {
+  left: var(--about-x);
+  top: var(--header-y);
 }
 
-@media (max-width: 767px) {
-  .nav-main {
-    display: contents;
-  }
-
-  .nav-main > * {
-    position: absolute;
-    top: var(--header-y);
-  }
-
-  .nav-projects {
-    left: var(--works-x);
-  }
-
-  .nav-about {
-    left: var(--about-x);
-  }
-
-  .nav-brands {
-    left: var(--brands-x);
-  }
+.nav-brands {
+  left: var(--brands-x);
+  top: var(--header-y);
 }
 
 .nav-lang {

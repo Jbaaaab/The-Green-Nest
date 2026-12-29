@@ -853,3 +853,33 @@
 .case__page:not(.is-teaser) .case__sign {
   display: none;
 }
+
+/* ---------- Page NDA (src/cases/nda.ts) : bouillie de pixels floue, texte au centre en négatif ---------- */
+
+.nda__pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated; /* on voit encore les pixels sous le flou */
+  filter: blur(calc(var(--nda-blur) * var(--u))) saturate(1.1);
+  transform: scale(1.08); /* le flou pâlit les bords : ils sortent de l'écran */
+}
+
+.nda__text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 40 * var(--u));
+  margin: 0;
+  translate: -50% -50%;
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: var(--ptext-size);
+  font-weight: var(--weight-bold, 700);
+  line-height: normal;
+  text-align: center;
+  pointer-events: none;
+}

@@ -5,16 +5,21 @@ import { Lightbox, type CasePage } from './casePage';
 import { caseScroll } from './caseScroll';
 import { buildFormulaOne } from './formulaOne';
 import { buildLongtemps } from './longtemps';
+import { NdaPage } from './nda';
 import { buildTakeCare } from './takeCare';
+
+/** Ce que la vue demande à une page : la page NDA n'est pas une page case à scroller. */
+type Page = { readonly root: HTMLElement; open(): void; close(): void };
 
 /**
  * Pages case (/projects/formula-one, /projects/longtemps, /projects/take-care ; src/router.ts) : un gabarit commun
- * (src/cases/casePage.ts), chaque page construite à sa première ouverture. Header, dock, musique et curseur continuent.
+ * (src/cases/casePage.ts), chaque page construite à sa première ouverture. Plus la page NDA (/projects/nda,
+ * src/cases/nda.ts), sans scroll. Header, dock, musique et curseur continuent.
  */
 export class CaseView {
   private root = document.createElement('section');
-  private pages = new Map<string, CasePage>();
-  private current: CasePage | null = null;
+  private pages = new Map<string, Page>();
+  private current: Page | null = null;
   private lightbox: Lightbox;
 
   constructor(parent: HTMLElement) {
@@ -26,10 +31,11 @@ export class CaseView {
     if (page === 'case') this.open(caseId);
   }
 
-  private build(id: string): CasePage | null {
+  private build(id: string): CasePage | NdaPage | null {
     if (id === 'formula-one') return buildFormulaOne();
     if (id === 'longtemps') return buildLongtemps(this.lightbox);
     if (id === 'take-care') return buildTakeCare();
+    if (id === 'nda') return new NdaPage();
     return null;
   }
 

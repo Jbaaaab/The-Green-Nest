@@ -16,7 +16,7 @@ const SOON = { en: 'coming soon', fr: 'bientôt' };
  * négatif comme ceux des projets, au-dessus du canvas) et, sur chaque fruit, un vrai élément transparent : le curseur passe en CLICK!,
  * le clavier et les lecteurs d'écran marchent. Au survol (au doigt : premier tap), le fruit brille, une miniature
  * s'ouvre à côté (16:9, coin contre coin) et le texte change en fondu flou ; au clic (deuxième
- * tap), F1 ouvre sa page, les autres se secouent sur leur tige. Réglages : config.projects.
+ * tap), un fruit qui a sa page l'ouvre (cases, NDA), les autres se secouent sur leur tige. Réglages : config.projects.
  */
 export class ProjectsView {
   private root = document.createElement('section');
@@ -222,7 +222,7 @@ export class ProjectsView {
     else this.leaveTimer = window.setTimeout(done, config.projects.text.leave * 1000);
   }
 
-  // Clic : F1 ouvre sa page ; les autres, pas encore mûrs, se secouent sur leur tige.
+  // Clic : un fruit qui a sa page l'ouvre ; les autres, pas encore mûrs, se secouent sur leur tige.
   private pick(i: number): void {
     const fruit = FRUITS[i];
     if (fruit.page) {

@@ -30,9 +30,9 @@
   --brand-gap: calc(16 * var(--u)); /* du bord gauche du logo au début du texte */
   --nav-size: calc(14 * var(--u));
   --works-x: calc(25% + 35 * var(--u));
-  /* About et Brands suivent Projects à cet écart (demande du DA, décembre 2026 ; avant : About à 37,5 % + 23,
-     Brands à 50 % + 11, soit 117 et 134 px entre les mots). */
-  --nav-gap: calc(60 * var(--u));
+  --about-x: calc(37.5% + 23 * var(--u));
+  /* Brands, une colonne plus loin depuis l'arrivée de Projects (demande du DA, décembre 2026). */
+  --brands-x: calc(50% + 11 * var(--u));
   /* Bouton de langue (maquette About, frame 1440) : dans la 7e colonne de la grille (75 %), comme Works et About
      dans les leurs (le « F » à 1178 px, bord gauche du texte à 1177 = 75 % + 97). */
   --lang-x: calc(75% + 97 * var(--u));

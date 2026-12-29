@@ -9,6 +9,8 @@
     { "source": "/projects/longtemps", "destination": "/index.html" },
     { "source": "/projects/longtemps/", "destination": "/index.html" },
     { "source": "/projects/take-care", "destination": "/index.html" },
-    { "source": "/projects/take-care/", "destination": "/index.html" }
+    { "source": "/projects/take-care/", "destination": "/index.html" },
+    { "source": "/projects/nda", "destination": "/index.html" },
+    { "source": "/projects/nda/", "destination": "/index.html" }
   ]
 }

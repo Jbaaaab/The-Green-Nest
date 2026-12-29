@@ -770,6 +770,19 @@ export const config = {
     // Take Care : les traits verts des annotations du feed se tracent (l'un après l'autre) pendant que le milieu du
     // téléphone passe de 90 % à 45 % de la hauteur de l'écran.
     callouts: { from: 0.9, to: 0.45, stagger: 0.12 },
+    // Page NDA (src/cases/nda.ts) : bouillie de pixels floue qui bouge. cells : pixels sur la largeur ; scale : taille
+    // des plaques (plus petit = plus grandes) ; speed : vitesse du bruit ; fps : cadence des pixels ; spread : étale
+    // les couleurs ; blur : flou (px de maquette) ; colors : les couleurs de la mosaïque du NDA (vignette de l'arbre).
+    nda: {
+      cells: 48,
+      mobileCells: 18,
+      scale: 0.16,
+      speed: 0.35,
+      fps: 12,
+      spread: 1.9,
+      blur: 7,
+      colors: ['#c9128a', '#ff1fb4', '#ff6fcf', '#41f373', '#2bd65d'],
+    },
     finals: { slide: 80 }, // les 4 rangées de fin glissent en sens opposés (px de maquette, de part et d'autre)
     lightbox: { veil: 0.6, blur: 14, margin: 60 }, // agrandissement au clic (comme le voile du Mail)
     // Mobile (hors maquette) : récit centré, images sur 2 colonnes (Longtemps garde son côté dispersé).

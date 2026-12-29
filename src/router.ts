@@ -4,7 +4,7 @@ import { nav, SECTION_IDS } from './nav';
 /**
  * Pages du site : l'accueil (le scroll des projets, src/nav.ts), About (src/about/aboutView.ts, à /about),
  * Projects (l'arbre, src/projects/projectsView.ts, à /projects) et les pages case (src/cases/caseView.ts,
- * à /projects/formula-one, /projects/longtemps et /projects/take-care).
+ * à /projects/formula-one, /projects/longtemps et /projects/take-care ; la page NDA à /projects/nda).
  * On change de page sans recharger (history.pushState) : le header, le dock, la musique et la 3D restent.
  * Les classes is-about, is-projects et is-case sur <html> masquent les pages de l'accueil (base.css) et leur 3D
  * (stage.site). En ligne, vercel.json renvoie ces adresses sur index.html (lien direct, rechargement).
@@ -12,8 +12,8 @@ import { nav, SECTION_IDS } from './nav';
 export type Page = 'home' | 'about' | 'projects' | 'case';
 
 /** Cases qui ont leur page (/projects/<id>). */
-const CASES = ['formula-one', 'longtemps', 'take-care'];
-const CASE_TITLES: Record<string, string> = { 'formula-one': 'Formula One', longtemps: 'Longtemps', 'take-care': 'Take Care' };
+const CASES = ['formula-one', 'longtemps', 'take-care', 'nda'];
+const CASE_TITLES: Record<string, string> = { 'formula-one': 'Formula One', longtemps: 'Longtemps', 'take-care': 'Take Care', nda: 'NDA' };
 
 function fromPath(): { page: Page; id: string | null } {
   const path = location.pathname.replace(/\/+$/, '');
