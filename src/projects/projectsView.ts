@@ -2,6 +2,7 @@ import '../styles/projects.css';
 import { config, type Corner } from '../config';
 import { onLang, tr } from '../i18n';
 import { go, onPage, page } from '../router';
+import { tint } from '../ui/tint';
 import { readUnit } from '../ui/unit';
 import { Glow } from '../works/glow';
 import { FRUITS, REST, type Card } from './fruits';
@@ -12,7 +13,7 @@ const SOON = { en: 'coming soon', fr: 'bientôt' };
 
 /**
  * Page Projects (à /projects ; la 3D de l'arbre : src/scene/projectsScene.ts). Le texte du centre (vrai texte, en
- * noir plein, au-dessus du canvas) et, sur chaque fruit, un vrai élément transparent : le curseur passe en CLICK!,
+ * négatif comme ceux des projets, au-dessus du canvas) et, sur chaque fruit, un vrai élément transparent : le curseur passe en CLICK!,
  * le clavier et les lecteurs d'écran marchent. Au survol (au doigt : premier tap), le fruit brille, une miniature
  * s'ouvre à côté (16:9, coin contre coin) et le texte change en fondu flou ; au clic (deuxième
  * tap), F1 ouvre sa page, les autres se secouent sur leur tige. Réglages : config.projects.
@@ -43,6 +44,7 @@ export class ProjectsView {
     const r = this.root;
     r.className = 'projects';
     this.heading.className = 'sr-only';
+    // Le texte vit hors de .projects (qui isole les mélanges) : en négatif, il doit se mélanger avec le canvas.
     this.text.className = 'projects__text';
     for (const p of this.layers) {
       p.className = 'projects__say';
@@ -51,7 +53,7 @@ export class ProjectsView {
     this.card.className = 'projects__card';
     this.card.setAttribute('aria-hidden', 'true');
     this.glow = new Glow(this.card);
-    r.append(this.heading, this.text, this.card);
+    r.append(this.heading, this.card);
 
     FRUITS.forEach((fruit, i) => {
       const el: HTMLElement = document.createElement(fruit.page ? 'a' : 'button');
@@ -77,7 +79,8 @@ export class ProjectsView {
       this.buttons.push(el);
       r.append(el);
     });
-    parent.append(r);
+    parent.append(r, this.text);
+    for (const p of this.layers) tint(p);
 
     // Un tap ailleurs referme.
     document.addEventListener('click', () => {
@@ -125,10 +128,10 @@ export class ProjectsView {
     const u = readUnit();
     const mobile = this.mobileQuery.matches;
     const c = config.projects;
-    this.root.style.setProperty('--say-size', String(mobile ? c.text.mobileSize : c.text.size));
-    this.root.style.setProperty('--say-width', String(mobile ? c.text.mobileWidth : c.text.width));
-    this.root.style.setProperty('--say-fade', `${c.text.fade}s`);
-    this.root.style.setProperty('--say-blur', String(c.text.blur));
+    const s = this.text.style;
+    s.setProperty('--say-width', String(mobile ? c.text.mobileWidth : c.text.width));
+    s.setProperty('--say-fade', `${c.text.fade}s`);
+    s.setProperty('--say-blur', String(c.text.blur));
     const D = (mobile ? c.fruit.mobileSize : c.fruit.size) * u;
     this.R = D / 2;
     this.centers = c.fruits.map((f) => {

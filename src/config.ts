@@ -714,9 +714,10 @@ export const config = {
     // plus long texte finit 60 px sous le centre) : au coin de son fruit, elle couvrait un autre fruit. Vidéos : CARDS
     // dans scripts/optimize-assets.mjs.
     card: { size: [240, 135] as [number, number], mobileSize: [176, 99] as [number, number], mobileTop: 66 },
-    // Texte du centre : style et taille de la bio, 480 px au plus (il ne touche jamais un fruit) ; fondu flou au
-    // changement ; en quittant un fruit, petit délai avant le retour au texte de repos (pas de clignotement).
-    text: { size: 17.67, mobileSize: 19.318, width: 480, mobileWidth: 353, fade: 0.2, blur: 6, leave: 0.25, appear: 1.6 },
+    // Texte du centre : taille et négatif des textes des projets (--ptext-size), 480 px au plus (il ne touche
+    // jamais un fruit) ; fondu flou au changement ; en quittant un fruit, petit délai avant le retour au texte de
+    // repos (pas de clignotement).
+    text: { width: 480, mobileWidth: 353, fade: 0.2, blur: 6, leave: 0.25, appear: 1.6 },
     nda: { mosaic: 16, area: 1.9 }, // NDA : rendu dans une cible de 16 × 16, agrandie sans lissage (× le diamètre)
     // F1 : un circuit autour du fruit, comme l'anneau de Saturne (le rythme de ses virages vient du tracé de Monaco),
     // asphalte, vibreurs rouges et blancs, ligne de départ en damier ; une petite F1 blanche en fait le tour.

@@ -29,8 +29,8 @@ export type Fruit = {
 const soon = (title: string): Localized<string[]> => ({ en: [title, 'COMING SOON'], fr: [title, 'COMING SOON'] });
 
 export const REST: Localized<string[]> = {
-  en: [`MONEY DOESN’T GROW${gap(10)}ON TREES`, 'BUT MY PROJECTS DO', 'SO PICK ONE'],
-  fr: [`L’ARGENT NE POUSSE PAS${gap(10)}SUR LES ARBRES`, 'MES PROJETS SI', 'ALORS SERS-TOI'],
+  en: ['MONEY DOESN’T GROW ON TREES', 'BUT COOL THINGS DO'],
+  fr: ['L’ARGENT NE POUSSE PAS SUR LES ARBRES', 'MAIS LES TRUCS COOL, SI'],
 };
 
 export const FRUITS: Fruit[] = [

@@ -9,31 +9,34 @@
   pointer-events: none;
 }
 
-:root:not(.is-projects) .projects {
+:root:not(.is-projects) :is(.projects, .projects__text) {
   display: none;
 }
 
-/* Texte du centre : style et taille de la bio, centré, en noir plein (pas en négatif : vert sur vert). */
+/* Texte du centre : taille et « noir négatif » des textes des projets (blanc en mode différence, plus ses jumeaux
+   en dégradé : src/ui/tint.ts), centré, au-dessus du canvas. Hors de .projects, qui isolerait le mélange. */
 .projects__text {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  width: max-content;
-  max-width: calc(var(--say-width) * var(--u));
-  translate: -50% -50%;
-  font-size: calc(var(--say-size) * var(--u));
-  font-weight: var(--weight-bold);
-  line-height: normal;
-  text-align: center;
-  text-transform: uppercase;
-  color: #000;
+  inset: 0;
+  pointer-events: none;
 }
 
 /* Deux calques superposés : fondu flou court au changement. */
 .projects__say {
-  grid-area: 1 / 1;
-  align-self: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  width: max-content;
+  max-width: calc(var(--say-width) * var(--u));
+  translate: -50% -50%;
+  font-size: var(--ptext-size);
+  font-weight: var(--weight-bold);
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: difference;
   margin: 0;
   white-space: pre-wrap; /* les trous voulus ; une ligne trop longue passe à la ligne dans son trou */
   opacity: 0;
